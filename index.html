@@ -480,7 +480,8 @@ verimun-cjson/
         <p>Verimun is in a private pilot. If you maintain a C library you'd like in Rust, such as a parser, a codec or a protocol handler, we'll translate it and you keep the evidence. In return, we ask for your honest feedback.</p>
         <p>Tell us a little about your library and we'll reply within two business days.</p>
       </div>
-      <form class="contact" id="contact" novalidate>
+      <form class="contact" id="contact" action="https://formspree.io/f/xdaozled" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Verimun design partner request">
         <div class="row2">
           <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
           <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
@@ -506,9 +507,9 @@ verimun-cjson/
 // Reduced motion: drop the moving ball, keep the diagram still.
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) { var b = document.getElementById("ball"); if (b) b.remove(); }
 
-// Contact form. On verimun.com, set ENDPOINT to the form service URL (it forwards to lanceshaffer@verimun.com).
-// Left empty here, so this preview never claims a message was sent.
-var ENDPOINT = "";
+// Contact form: Formspree forwards each submission to lanceshaffer@verimun.com.
+// The form's action attribute is the no-JavaScript fallback; this script sends the same data without leaving the page.
+var ENDPOINT = "https://formspree.io/f/xdaozled";
 var form = document.getElementById("contact"), statusEl = document.getElementById("f-status"), send = document.getElementById("f-send");
 function say(msg, cls) { statusEl.textContent = msg; statusEl.className = "status" + (cls ? " " + cls : ""); }
 form.addEventListener("submit", function (e) {
@@ -521,7 +522,13 @@ form.addEventListener("submit", function (e) {
   if (!ENDPOINT) { say("Nothing was sent: this form isn't connected yet. Please email lanceshaffer@verimun.com instead.", "err"); return; }
   send.disabled = true; say("Sending...");
   fetch(ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say("Thanks. We'll reply within two business days.", "ok"); })
+    .then(function (r) {
+      if (r.ok) { form.reset(); say("Thanks. We'll reply within two business days.", "ok"); return; }
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        var msg = d && d.errors && d.errors.length ? d.errors.map(function (x) { return x.message; }).join(" ") : "";
+        say(msg ? "That didn't go through: " + msg : "That didn't go through. Please try again in a minute.", "err");
+      });
+    })
     .catch(function () { say("That didn't go through. Please try again in a minute.", "err"); })
     .finally(function () { send.disabled = false; });
 });
