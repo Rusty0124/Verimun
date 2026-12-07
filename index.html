@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verimun</title>
+<meta name="description" content="Verimun translates C libraries into safe Rust and ships the evidence: a bundle your team reruns to compare the Rust against your original C.">
+<meta property="og:title" content="Verimun">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://verimun.com/">
+<link rel="canonical" href="https://verimun.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 4 L13 22 L23 4' fill='none' stroke='%230F1E2C' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='22' r='2.6' fill='%23B01E2E'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F3F6F8">
+<meta property="og:description" content="Safe Rust versions of your C libraries, with evidence your security team can rerun.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an engineering deed. Cool paper, ink-blue type, one seal-red accent, hashes and RESULT lines as the decoration. */
+:root{
+  --paper:#F3F6F8; --sheet:#FFFFFF; --ink:#0F1E2C; --muted:#4F6172; --rule:#D3DCE3;
+  --copper:#B01E2E; --pass:#1F7A4D; --term:#0F1E2C; --termfg:#D8E4EC; --termdim:#7F93A5;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0C1620; --sheet:#122130; --ink:#E4ECF2; --muted:#9AAEBF; --rule:#24384A;
+  --copper:#F2646F; --pass:#5CC48E; --term:#07111A; --termfg:#D8E4EC; --termdim:#7F93A5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0C1620; --sheet:#122130; --ink:#E4ECF2; --muted:#9AAEBF; --rule:#24384A;
+  --copper:#F2646F; --pass:#5CC48E; --term:#07111A; --termfg:#D8E4EC; --termdim:#7F93A5; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+h1{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:600}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.label{font:500 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* top bar */
+header.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;border-bottom:1px solid var(--rule)}
+.mark{display:flex;align-items:center;gap:10px;font:700 1.35rem/1 var(--display);letter-spacing:.02em}
+.mark svg{width:26px;height:26px}
+.top nav{display:flex;gap:22px;font-size:.92rem}
+.top nav a{color:var(--muted);text-decoration:none;background:linear-gradient(var(--copper),var(--copper)) 0 100%/0 1.5px no-repeat;transition:background-size .2s ease,color .2s ease;padding-bottom:2px}
+.top nav a:hover{background-size:100% 1.5px}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:620px){.top nav{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-block:64px 56px}
+.hero > *{min-width:0}
+.lede{margin-top:20px;font-size:1.15rem;color:var(--muted);max-width:34em}
+.hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-block;padding:12px 20px;font:600 .95rem/1 var(--body);border-radius:3px;text-decoration:none;border:1.5px solid var(--copper)}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 -1px color-mix(in srgb,var(--copper) 35%,transparent)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.solid{background:var(--copper);color:var(--sheet)}
+.btn.ghost{color:var(--copper)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-block:44px 40px}}
+.fact{margin-top:22px;font:400 .82rem/1.6 var(--mono);color:var(--muted)}
+.fact b{color:var(--ink);font-weight:500}
+@media (prefers-reduced-motion:no-preference){
+  .hero > *{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero > *:nth-child(2){animation-delay:.12s}
+  @keyframes enter{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* proof: one real function, one real run */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair > *{min-width:0}
+.pane{background:var(--term);border-radius:4px;overflow:hidden}
+.pane-head{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid color-mix(in srgb,var(--termdim) 35%,transparent);font:500 .74rem/1.2 var(--mono);letter-spacing:.06em;color:var(--termdim);text-transform:uppercase}
+.pane pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.7 var(--mono);color:var(--termfg)}
+.pane .k{color:#8FB8DE}.pane .cm{color:var(--termdim);font-style:italic}.pane .hl{background:color-mix(in srgb,var(--copper) 28%,transparent);border-radius:2px;padding:0 2px}
+.note{margin-top:22px;display:grid;grid-template-columns:220px 1fr;gap:32px}
+.note > *{min-width:0}
+.note p{color:var(--muted);max-width:44em}
+@media (max-width:860px){.pair{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}}
+.run{margin-top:44px}
+.run pre .ok{color:var(--pass)}
+.run pre .res{color:var(--pass);font-weight:500}
+.run-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font:400 .85rem var(--body);color:var(--muted)}
+.run-meta b{font:500 1rem var(--mono);color:var(--ink)}
+
+/* the flow: C -> sealed translator -> Rust -> checker -> RESULT */
+.flow{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:22px}
+.flow svg{display:block;width:100%;height:auto;max-width:100%}
+.flow figcaption{margin-top:14px;font-size:.86rem;color:var(--muted)}
+.node rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.node text{fill:var(--ink);font:600 13px var(--display)}
+.node .sub{fill:var(--muted);font:400 10.5px var(--mono)}
+.box-sealed{fill:none;stroke:var(--copper);stroke-width:1.4;stroke-dasharray:5 4}
+.sealed-label{fill:var(--copper);font:500 10px var(--mono);letter-spacing:.06em}
+.edge{stroke:var(--muted);stroke-width:1.4;fill:none}
+.edge-label{fill:var(--muted);font:400 10.5px var(--body)}
+.arrowhead{fill:var(--muted)}
+.pulse{fill:var(--copper)}
+.result-bg{fill:var(--term)}
+.result-text{fill:var(--termfg);font:500 11.5px var(--mono)}
+.result-pass{fill:var(--pass);font:600 11.5px var(--mono)}
+@media (prefers-reduced-motion:no-preference){
+  .tick{animation:tick 6s steps(1) infinite}
+  @keyframes tick{0%,84%{opacity:.25}85%,100%{opacity:1}}
+}
+
+/* sections */
+section{padding-block:64px;border-top:1px solid var(--rule)}
+.section-head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:36px}
+.section-head > *{min-width:0}
+.section-head p{color:var(--muted);max-width:40em;margin-top:12px}
+@media (max-width:760px){.section-head{grid-template-columns:1fr;gap:10px}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid3 > div{min-width:0;border-top:2px solid var(--ink);padding-top:16px}
+.grid3 p{margin-top:10px;color:var(--muted);font-size:.98rem}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+
+/* bundle listing */
+.bundle{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.bundle > *{min-width:0}
+.tree{background:var(--term);color:var(--termfg);border-radius:4px;padding:20px 22px;font:400 .86rem/1.75 var(--mono);overflow-x:auto;white-space:pre}
+.tree .d{color:var(--termdim)}
+.tree .c{color:var(--copper)}
+.tree .p{color:var(--pass);font-weight:500}
+.bundle ul{margin:0;padding:0;list-style:none;display:grid;gap:18px}
+.bundle li{display:grid;grid-template-columns:140px 1fr;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.bundle li > *{min-width:0}
+.bundle li b{font:600 .95rem/1.4 var(--mono);color:var(--ink)}
+.bundle li span{color:var(--muted);font-size:.97rem}
+@media (max-width:860px){.bundle{grid-template-columns:1fr}.bundle li{grid-template-columns:1fr;gap:4px}}
+
+/* limits */
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:4px;background:var(--sheet)}
+.limits > div{padding:26px;min-width:0}
+.limits > div + div{border-left:1px solid var(--rule)}
+.limits h3{margin-bottom:14px}
+.limits ul{margin:0;padding-left:1.1em;display:grid;gap:10px;color:var(--muted)}
+.limits li::marker{color:var(--copper)}
+@media (max-width:760px){.limits{grid-template-columns:1fr}.limits > div + div{border-left:0;border-top:1px solid var(--rule)}}
+
+/* partners */
+.partner{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.partner > *{min-width:0}
+.partner p{color:var(--muted);margin-top:14px;max-width:36em}
+.contact{display:grid;gap:14px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:24px}
+.contact .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact .row2 > *{min-width:0}
+@media (max-width:520px){.contact .row2{grid-template-columns:1fr}}
+.contact label{display:grid;gap:6px;font:500 .85rem var(--body);color:var(--ink)}
+.contact input,.contact textarea{font:400 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:10px 12px;width:100%;box-sizing:border-box}
+.contact input:focus,.contact textarea:focus{outline:2px solid var(--copper);outline-offset:0;border-color:var(--copper)}
+.contact [aria-invalid="true"]{border-color:var(--copper)}
+.contact .btn{justify-self:start;cursor:pointer}
+.contact .status{font-size:.9rem;color:var(--muted);min-height:1.4em}
+.contact .status.err{color:var(--copper)}
+.contact .status.ok{color:var(--pass)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* pilot steps: a real sequence, so numbered */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{list-style:none;counter-increment:s;padding:18px 22px 4px 0;min-width:0}
+.steps li + li{padding-left:22px;border-left:1px solid var(--rule)}
+.steps li::before{content:counter(s);display:block;font:600 2rem/1 var(--display);color:var(--copper);margin-bottom:12px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--muted);font-size:.97rem}
+.steps{margin:0;padding:0}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:24px}.steps li:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.steps li + li{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+.terms{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:.95rem}
+.terms b{color:var(--ink);font-weight:600}
+/* faq */
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:600 1.08rem/1.35 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.4rem/1 var(--mono);color:var(--copper);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--copper)}
+.faq details p{color:var(--muted);max-width:46em;padding-bottom:20px}
+.addr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:18px 20px}
+.addr code{font:500 1.05rem var(--mono);user-select:all}
+.addr button{font:600 .85rem var(--body);background:none;border:1.5px solid var(--copper);color:var(--copper);border-radius:3px;padding:8px 12px;cursor:pointer}
+@media (max-width:860px){.partner{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-label="Verimun">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 4 L13 22 L23 4" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.6" fill="var(--copper)"/></svg>
+      Verimun
+    </div>
+    <nav aria-label="Sections">
+      <a href="#proof">A real check</a>
+      <a href="#how">How it's checked</a>
+      <a href="#bundle">What you receive</a>
+      <a href="#limits">What it doesn't claim</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#partners">Design partners</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="label">C to safe Rust, with evidence</p>
+      <h1 style="margin-top:14px">Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
+      <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent works, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#partners">Become a design partner today</a>
+        <a class="btn ghost" href="#proof">See a real check</a>
+      </div>
+      <p class="fact"><b>Any</b> translation agent · <b>#![forbid(unsafe_code)]</b> in the core · <b>zero</b> dependencies · checked against your C on a seed <b>you</b> pick</p>
+    </div>
+
+    <figure class="flow" style="margin:0">
+      <svg viewBox="0 0 520 250" role="img" aria-label="Your C goes to a sealed translator with no network and no view of the tests. The Rust it writes is compared with your C by a separate checker, which prints a RESULT line.">
+        <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="arrowhead"/></marker></defs>
+        <!-- sealed box -->
+        <rect class="box-sealed" x="168" y="18" width="164" height="96" rx="4"/>
+        <text class="sealed-label" x="250" y="34" text-anchor="middle">SEALED: NO NETWORK, NO TESTS</text>
+        <!-- nodes -->
+        <g class="node"><rect x="18" y="44" width="104" height="44" rx="3"/><text x="70" y="64" text-anchor="middle">Your C</text><text class="sub" x="70" y="79" text-anchor="middle">cJSON.c</text></g>
+        <g class="node"><rect x="190" y="44" width="120" height="44" rx="3"/><text x="250" y="64" text-anchor="middle">Translator</text><text class="sub" x="250" y="79" text-anchor="middle">any AI agent</text></g>
+        <g class="node"><rect x="378" y="44" width="104" height="44" rx="3"/><text x="430" y="64" text-anchor="middle">Safe Rust</text><text class="sub" x="430" y="79" text-anchor="middle">forbid(unsafe)</text></g>
+        <g class="node"><rect x="190" y="128" width="120" height="44" rx="3"/><text x="250" y="148" text-anchor="middle">Checker</text><text class="sub" x="250" y="163" text-anchor="middle">fresh inputs</text></g>
+        <!-- edges -->
+        <path class="edge" d="M122 66 L188 66" marker-end="url(#ah)"/>
+        <path class="edge" d="M310 66 L376 66" marker-end="url(#ah)"/>
+        <path class="edge" d="M430 88 L430 150 L312 150" marker-end="url(#ah)"/>
+        <path class="edge" d="M70 88 L70 150 L188 150" marker-end="url(#ah)"/>
+        <text class="edge-label" x="78" y="122">same inputs</text>
+        <text class="edge-label" x="438" y="122">same inputs</text>
+        <path class="edge" d="M250 172 L250 192" marker-end="url(#ah)"/>
+        <!-- result -->
+        <rect class="result-bg" x="18" y="196" width="484" height="38" rx="3"/>
+        <text class="result-text" x="32" y="219"><tspan class="result-pass tick">RESULT: PASS</tspan> — your C and the Rust matched on every case</text>
+        <circle class="pulse" id="ball" r="5" cx="0" cy="0" opacity="0">
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.85;1"
+            path="M70 66 L250 66 L430 66 L430 150 L250 150 L250 196"/>
+          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.04;0.88;1"/>
+        </circle>
+      </svg>
+    </figure>
+  </div>
+
+  <section id="proof">
+    <div class="section-head">
+      <p class="label">One real function</p>
+      <div>
+        <h2>The same function, before and after</h2>
+        <p>This is cJSON's array-size function next to the Rust our translator wrote for it, unedited.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pane">
+        <div class="pane-head"><span>C · cJSON.c</span><span>original</span></div>
+<pre><span class="k">CJSON_PUBLIC</span>(int) cJSON_GetArraySize(const cJSON *array)
+{
+    cJSON *child = NULL;
+    size_t size = 0;
+
+    <span class="k">if</span> (array == NULL)
+    {
+        <span class="k">return</span> 0;
+    }
+
+    child = array-&gt;child;
+
+    <span class="k">while</span>(child != NULL)
+    {
+        <span class="hl">size++;</span>
+        child = child-&gt;next;
+    }
+
+    <span class="cm">/* FIXME: Can overflow here. Cannot be
+       fixed without breaking the API */</span>
+
+    <span class="k">return</span> (int)size;
+}</pre>
+      </div>
+      <div class="pane">
+        <div class="pane-head"><span>Rust · json.rs</span><span>forbid(unsafe_code)</span></div>
+<pre><span class="cm">/// `cJSON_GetArraySize(array)` for a non-NULL `array`.</span>
+<span class="k">pub fn</span> get_array_size&lt;R: NodeRead&gt;(
+    r: &amp;R,
+    array: R::Id,
+) -&gt; Result&lt;i32, NotTranslated&gt; {
+    <span class="k">let mut</span> size: usize = 0;
+    <span class="k">let mut</span> c = r.child(array);
+    <span class="k">while let</span> Some(k) = c {
+        <span class="hl">size = size.wrapping_add(1);</span>
+        c = r.next(k);
+    }
+    Ok(size <span class="k">as</span> i32)
+}</pre>
+      </div>
+    </div>
+    <div class="note">
+      <p class="label">Why it wraps</p>
+      <p>The C comment admits the counter can overflow. The Rust keeps that exact behavior with <span class="mono">wrapping_add</span>, because the job is to match your C, quirks included. Where the C has undefined behavior, we pick one defined answer and write down which.</p>
+    </div>
+
+    <div class="run">
+      <div class="pane">
+        <div class="pane-head"><span>$ ./verify.sh quick</span><span>cJSON test bundle · 2026-12-06</span></div>
+<pre><span class="ok">PASS</span> [Q1] manifest present: claimed True, recomputed True
+<span class="ok">PASS</span> [Q1] listed files with another sha256: claimed 0, recomputed 0
+<span class="ok">PASS</span> [Q1] files not listed: claimed 0, recomputed 0
+<span class="ok">PASS</span> [Q2] c/cJSON.c: claimed 298581a04a36c016, recomputed 298581a04a36c016
+<span class="ok">PASS</span> [Q2] (iv) the core is plain safe Rust (forbid line, Cargo.toml, no build script, allowlist): claimed True, recomputed True
+<span class="ok">PASS</span> [Q3] the C oracle workers, the Rust core, shim and harness build offline: claimed True, recomputed True
+<span class="ok">PASS</span> [Q4] cj_array gen compared: claimed 33704, recomputed 33704
+<span class="ok">PASS</span> [Q4] cj_object gen compared: claimed 33074, recomputed 33074
+<span class="ok">PASS</span> [Q4] cj_parse gen compared: claimed 33196, recomputed 33196
+<span class="ok">PASS</span> [Q4] interop passed: claimed True, recomputed True
+<span class="cm">...</span>
+<span class="res">RESULT: PASS — claims reproduce; verdict: differentially tested (all 6 functions)</span></pre>
+      </div>
+      <div class="run-meta">
+        <span><b>163</b> checks passed</span>
+        <span><b>0</b> failed</span>
+        <span>Every line recomputes a claim instead of trusting it. Excerpt from a real run.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="section-head">
+      <p class="label">How it's checked</p>
+      <div>
+        <h2>Three kinds of evidence, all rerunnable</h2>
+        <p>Every claim in a bundle comes from a test you can run again. If a test fails, the bundle says FAIL. We don't round it up.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div>
+        <h3>Side-by-side testing</h3>
+        <p>The Rust and your original C run on the same generated inputs, in separate processes, and every output byte is compared. You pick the random seed, so we can't have tuned the inputs in advance.</p>
+      </div>
+      <div>
+        <h3>Mutation testing</h3>
+        <p>We deliberately break the Rust in many small ways and confirm the tests catch the breakage. A test suite that passes broken code is reported as weak, by name.</p>
+      </div>
+      <div>
+        <h3>A sealed, swappable translator</h3>
+        <p>The translating agent is a plug-in. Whichever one you use works in a sandbox with no network, no shell and no copy of the tests, and its API key stays outside. It can't see how it will be graded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bundle">
+    <div class="section-head">
+      <p class="label">What you receive</p>
+      <div>
+        <h2>One bundle you check on your own machine</h2>
+        <p>Not a report to trust. A folder you rerun. The checker runs the bundle's code in a locked-down box with no network and no view of your files, and we attack that box ourselves before every release.</p>
+      </div>
+    </div>
+    <div class="bundle">
+      <div class="tree" role="img" aria-label="Example bundle layout with a verify script and a PASS result line"><span class="d"># example: a cJSON bundle</span>
+verimun-cjson/
+  <span class="c">rust/</span>        <span class="d">the translated core</span>
+  <span class="c">c/</span>           <span class="d">your original source</span>
+  <span class="c">harness/</span>     <span class="d">the comparison tests</span>
+  MANIFEST     <span class="d">sha256 of every file</span>
+  verify.sh
+
+<span class="d">$</span> ./verify.sh quick --seed 81514
+<span class="p">RESULT: PASS</span> — claims reproduce
+  <span class="d">differentially tested (all 6 functions)</span></div>
+      <ul>
+        <li><b>The Rust</b><span>Safe Rust only, with unsafe code forbidden in the core and no outside dependencies. Unsafe code appears only in the thin C interface layer, and every block explains why it is sound.</span></li>
+        <li><b>Your C</b><span>Pinned by hash, so you know exactly which version the Rust was compared against.</span></li>
+        <li><b>The tests</b><span>The input generators, the stored results and the mutation report, all readable.</span></li>
+        <li><b>The verdict</b><span>A RESULT line that says what was compared, on how many cases, and what was left out.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="section-head">
+      <p class="label">What it doesn't claim</p>
+      <div>
+        <h2>Testing, stated plainly</h2>
+        <p>Security teams have seen enough "AI-verified" badges. Here is exactly where our evidence stops.</p>
+      </div>
+    </div>
+    <div class="limits">
+      <div>
+        <h3>What a PASS means</h3>
+        <ul>
+          <li>On every generated case, the Rust and your C gave the same output.</li>
+          <li>The tests catch deliberate breakage, and the misses are listed.</li>
+          <li>You reproduced it yourself, with a seed you chose.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it doesn't mean</h3>
+        <ul>
+          <li>It is not a proof. Inputs our generators never produce are not covered.</li>
+          <li>Where your C has undefined behavior, the Rust picks one defined answer, and we document which.</li>
+          <li>So far the translator has been Claude. The checker judges only the output, so other models can plug in, but none has been tested yet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilot">
+    <div class="section-head">
+      <p class="label">How a pilot works</p>
+      <div>
+        <h2>One library, a fixed scope, and you keep everything</h2>
+        <p>No open-ended engagement. We agree on one library up front, and you decide what happens next after you've rerun the evidence yourself.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><h3>Scoping call</h3><p>We look at the library together, name the functions in scope, and tell you plainly if it isn't a good fit yet.</p></li>
+      <li><h3>Translation</h3><p>The translator works in its sealed sandbox. Every attempt, pass or fail, is logged in the evidence.</p></li>
+      <li><h3>Your rerun</h3><p>You run the checker on your own machine with a seed you choose. If it says FAIL, the bundle says FAIL.</p></li>
+      <li><h3>Your call</h3><p>Keep the Rust and the evidence either way. Ship it, extend it, or tell us what to fix.</p></li>
+    </ol>
+    <div class="terms">
+      <span><b>Pay once</b>, own the result</span>
+      <span><b>Optional</b> maintenance and updates</span>
+      <span><b>NDA</b> before any code changes hands</span>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="section-head">
+      <p class="label">Questions</p>
+      <div>
+        <h2>What security teams ask first</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Can we use our own AI model or agent?</summary>
+        <p>Yes. Verimun is agent-agnostic. The translator is a plug-in command, so it can be a commercial model, an open-source translator, or one you host in-house. The evidence is the same either way, because the checker judges only the Rust that comes out, never the agent that wrote it. So far our runs have used Claude; other agents plug into the same slot and get the same checks.</p>
+      </details>
+      <details>
+        <summary>Where does our code go?</summary>
+        <p>That depends on the agent you choose. By default, translation runs through Anthropic's API, which does not train on API data. With a model you host, the translation doesn't need an outside AI provider at all. Either way the agent works inside a sandbox with no network of its own and never holds an API key. We sign an NDA before you send anything, and we'll name any provider before it ever sees your code.</p>
+      </details>
+      <details>
+        <summary>Which libraries are a good fit?</summary>
+        <p>Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image) and a JSON library (cJSON). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call.</p>
+      </details>
+      <details>
+        <summary>What happens when a check fails?</summary>
+        <p>You see it. A failing check is reported as FAIL with the input that shows the difference, never rounded up. We fix and rerun, or the function stays in C and the bundle marks it as not translated.</p>
+      </details>
+      <details>
+        <summary>Who maintains the Rust afterwards?</summary>
+        <p>You can. It's plain safe Rust with no dependencies, and the tests ship with it, so your team can change it and rerun the same checks. If you'd rather we keep it current, that's the optional maintenance.</p>
+      </details>
+      <details>
+        <summary>Is this a formal proof?</summary>
+        <p>No. It's testing on a very large number of generated inputs, plus mutation testing to show the tests have teeth. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="partner">
+      <div>
+        <p class="label">Design partners</p>
+        <h2 style="margin-top:12px">We're working with a few teams first</h2>
+        <p>Verimun is in a private pilot. If you maintain a C library you'd like in Rust, such as a parser, a codec or a protocol handler, we'll translate it and you keep the evidence. In return, we ask for your honest feedback.</p>
+        <p>Tell us a little about your library and we'll reply within two business days.</p>
+      </div>
+      <form class="contact" id="contact" novalidate>
+        <div class="row2">
+          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label for="f-company">Company<input id="f-company" name="company" autocomplete="organization"></label>
+        <label for="f-lib">Which C library?<input id="f-lib" name="library" placeholder="e.g. an in-house image decoder, about 8,000 lines"></label>
+        <label for="f-msg">Anything else<textarea id="f-msg" name="message" rows="4"></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <button type="submit" class="btn solid" id="f-send">Become one today</button>
+        <p class="status" id="f-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>Verimun · verified, and fortified</span>
+    <span>cJSON excerpt © Dave Gamble and cJSON contributors, MIT licence</span>
+    <span class="mono">verimun.com</span>
+  </footer>
+</div>
+
+<script>
+// Reduced motion: drop the moving ball, keep the diagram still.
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { var b = document.getElementById("ball"); if (b) b.remove(); }
+
+// Contact form. On verimun.com, set ENDPOINT to the form service URL (it forwards to lanceshaffer@verimun.com).
+// Left empty here, so this preview never claims a message was sent.
+var ENDPOINT = "";
+var form = document.getElementById("contact"), statusEl = document.getElementById("f-status"), send = document.getElementById("f-send");
+function say(msg, cls) { statusEl.textContent = msg; statusEl.className = "status" + (cls ? " " + cls : ""); }
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = form.elements.name, email = form.elements.email, bad = null;
+  [name, email].forEach(function (f) { f.removeAttribute("aria-invalid"); });
+  if (!name.value.trim()) bad = name;
+  else if (!email.validity.valid || !email.value.trim()) bad = email;
+  if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); say(bad === name ? "Please add your name." : "Please add a work email we can reply to.", "err"); return; }
+  if (!ENDPOINT) { say("Nothing was sent: this form isn't connected yet. Please email lanceshaffer@verimun.com instead.", "err"); return; }
+  send.disabled = true; say("Sending...");
+  fetch(ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say("Thanks. We'll reply within two business days.", "ok"); })
+    .catch(function () { say("That didn't go through. Please try again in a minute.", "err"); })
+    .finally(function () { send.disabled = false; });
+});
+</script>
+
+</body>
+</html>
