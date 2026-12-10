@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About Verimun: C-to-Rust with rerunnable evidence</title>
+<meta name="description" content="Who is behind Verimun, what it does, what it has worked on so far, and how to reach us.">
+<meta property="og:title" content="About Verimun: C-to-Rust with rerunnable evidence">
+<meta property="og:description" content="Who is behind Verimun, what it does, what it has worked on so far, and how to reach us.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://verimun.com/about">
+<meta property="og:image" content="https://verimun.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://verimun.com/about">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 4 L13 22 L23 4' fill='none' stroke='%230F1E2C' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='22' r='2.6' fill='%23B01E2E'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F3F6F8">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--paper:#F3F6F8;--sheet:#FFFFFF;--ink:#0F1E2C;--muted:#4F6172;--rule:#D3DCE3;--copper:#B01E2E;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root{--paper:#0C1620;--sheet:#122130;--ink:#E4ECF2;--muted:#9AAEBF;--rule:#24384A;--copper:#F2646F;color-scheme:dark}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;border-bottom:1px solid var(--rule)}
+.mark{display:flex;align-items:center;gap:10px;font:700 1.35rem/1 var(--display);letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.top nav a{color:var(--muted);font-size:.92rem}
+h1,h2{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-top:56px}
+h2{font-size:1.4rem;font-weight:600;margin-top:44px}
+p,ul{margin:14px 0 0;color:var(--muted)}
+ul{padding-left:1.1em;display:grid;gap:8px}
+.label{font:500 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:56px}
+.mono{font-family:var(--mono)}
+footer{margin-top:64px;border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","name":"About Verimun","url":"https://verimun.com/about",
+ "about":{"@type":"Organization","name":"Verimun","url":"https://verimun.com/","logo":"https://verimun.com/logo.png"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/" aria-label="Verimun home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 4 L13 22 L23 4" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.6" fill="var(--copper)"/></svg>
+      Verimun
+    </a>
+    <nav aria-label="Site"><a href="/#partners">Contact</a></nav>
+  </header>
+
+  <main>
+    <p class="label">About</p>
+    <h1 style="margin-top:14px">About Verimun</h1>
+    <p>Verimun translates self-contained C libraries into safe Rust and ships the evidence: a bundle your security team reruns on its own machine to compare the Rust against your original C. The translator and the checker are kept apart on purpose. The checker never trusts the translator, and a failing check is reported as FAIL, never rounded up.</p>
+
+    <h2>Who builds it</h2>
+    <p>Verimun is independent and based in the United States. It is in a private pilot. The translating agent so far has been Claude; the checker judges only the Rust that comes out, so other agents can plug in, but none has been tested yet.</p>
+
+    <h2>What we've worked on</h2>
+    <ul>
+      <li><b>cJSON</b>, a widely used JSON library: <a href="/#proof">see the same function in C and Rust, and a real check run</a>.</li>
+      <li><b>stb_image</b>, an image decoder: PNG, JPEG and zlib decoding in safe Rust, checked against the original C.</li>
+    </ul>
+
+    <h2>What we won't claim</h2>
+    <p>Our evidence is testing on a very large number of generated inputs plus mutation testing, not a formal proof. Read <a href="/#limits">exactly what a PASS does and doesn't mean</a>.</p>
+
+    <h2>How to reach us</h2>
+    <p>Use the <a href="/#partners">design-partner form</a> on the home page. We reply within two business days, and we sign an NDA before any code changes hands. To see how an engagement runs, read <a href="/#pilot">how a pilot works</a>.</p>
+  </main>
+
+  <footer>
+    <span>Verimun · C to Rust, safe and tested</span>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/about">About Verimun</a><a href="/#partners">Contact us</a><a href="/#faq">Questions security teams ask</a><a href="/privacy">Privacy</a></nav>
+  </footer>
+</div>
+</body>
+</html>

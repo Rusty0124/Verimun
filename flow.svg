@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" width="520" height="250" role="img" aria-label="Your C goes to a sealed translator with no network and no view of the tests. The Rust it writes is compared with your C by a separate checker, which prints a RESULT line.">
+<style>
+:root{--paper:#F3F6F8;--sheet:#FFFFFF;--ink:#0F1E2C;--muted:#4F6172;--copper:#B01E2E;--pass:#1F7A4D;--term:#0F1E2C;--termfg:#D8E4EC}
+@media (prefers-color-scheme: dark){:root{--paper:#0C1620;--sheet:#122130;--ink:#E4ECF2;--muted:#9AAEBF;--copper:#F2646F;--pass:#5CC48E;--term:#07111A;--termfg:#D8E4EC}}
+.node rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.node text{fill:var(--ink);font:600 13px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}
+.node .sub{fill:var(--muted);font:400 10.5px ui-monospace,Menlo,monospace}
+.box-sealed{fill:none;stroke:var(--copper);stroke-width:1.4;stroke-dasharray:5 4}
+.sealed-label{fill:var(--copper);font:500 8.5px ui-monospace,Menlo,monospace;letter-spacing:0}
+.edge{stroke:var(--muted);stroke-width:1.4;fill:none}
+.edge-label{fill:var(--muted);font:400 10.5px system-ui,sans-serif}
+.arrowhead{fill:var(--muted)}
+.pulse{fill:var(--copper)}
+.result-bg{fill:var(--term)}
+.result-text{fill:var(--termfg);font:500 11.5px ui-monospace,Menlo,monospace}
+.result-pass{fill:var(--pass);font:600 11.5px ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion: reduce){#ball{display:none}}
+</style>
+        <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="arrowhead"/></marker></defs>
+        <!-- sealed box -->
+        <rect class="box-sealed" x="168" y="18" width="164" height="96" rx="4"/>
+        <text class="sealed-label" x="250" y="34" text-anchor="middle">SEALED: NO NETWORK, NO TESTS</text>
+        <!-- nodes -->
+        <g class="node"><rect x="18" y="44" width="104" height="44" rx="3"/><text x="70" y="64" text-anchor="middle">Your C</text><text class="sub" x="70" y="79" text-anchor="middle">cJSON.c</text></g>
+        <g class="node"><rect x="190" y="44" width="120" height="44" rx="3"/><text x="250" y="64" text-anchor="middle">Translator</text><text class="sub" x="250" y="79" text-anchor="middle">any AI agent</text></g>
+        <g class="node"><rect x="378" y="44" width="104" height="44" rx="3"/><text x="430" y="64" text-anchor="middle">Safe Rust</text><text class="sub" x="430" y="79" text-anchor="middle">forbid(unsafe)</text></g>
+        <g class="node"><rect x="190" y="128" width="120" height="44" rx="3"/><text x="250" y="148" text-anchor="middle">Checker</text><text class="sub" x="250" y="163" text-anchor="middle">fresh inputs</text></g>
+        <!-- edges -->
+        <path class="edge" d="M122 66 L188 66" marker-end="url(#ah)"/>
+        <path class="edge" d="M310 66 L376 66" marker-end="url(#ah)"/>
+        <path class="edge" d="M430 88 L430 150 L312 150" marker-end="url(#ah)"/>
+        <path class="edge" d="M70 88 L70 150 L188 150" marker-end="url(#ah)"/>
+        <text class="edge-label" x="78" y="122">same inputs</text>
+        <text class="edge-label" x="438" y="122">same inputs</text>
+        <path class="edge" d="M250 172 L250 192" marker-end="url(#ah)"/>
+        <!-- result -->
+        <rect class="result-bg" x="18" y="196" width="484" height="38" rx="3"/>
+        <text class="result-text" x="32" y="219"><tspan class="result-pass">RESULT: PASS</tspan> — your C and the Rust matched on every case</text>
+        <circle class="pulse" id="ball" r="5" cx="0" cy="0" opacity="0">
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.85;1"
+            path="M70 66 L250 66 L430 66 L430 150 L250 150 L250 196"/>
+          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.04;0.88;1"/>
+        </circle>
+      </svg>

@@ -1,0 +1,5 @@
+# Security contact for verimun.com (RFC 9116)
+Contact: https://verimun.com/#partners
+Expires: 2027-12-10T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://verimun.com/.well-known/security.txt

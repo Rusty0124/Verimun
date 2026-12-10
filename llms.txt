@@ -1,0 +1,28 @@
+# Verimun
+
+> Verimun translates C libraries into safe Rust and ships the evidence: a bundle your security team reruns on its own machine to compare the Rust against your original C.
+
+## What it is
+- One C library per pilot, a fixed scope, paid once. You keep the Rust and the evidence either way. NDA before any code changes hands.
+- The translator is an AI agent working in a sealed sandbox with no network and no view of the tests. Any agent can plug in, because the checker judges only the Rust that comes out. So far the translator has been Claude; no other agent has been tested yet.
+- Good fits: self-contained C that turns bytes into data, such as parsers, decoders, codecs, file and protocol formats. Worked on so far: stb_image (an image decoder) and cJSON (a JSON library).
+
+## What you receive (the bundle)
+- rust/: the translated core. Unsafe code is forbidden in the core and it has no outside dependencies. Unsafe code appears only in the thin C interface layer, each block with a stated reason.
+- c/: your original source, pinned by sha256.
+- harness/: the comparison tests, input generators and the mutation report.
+- MANIFEST (sha256 of every file) and verify.sh, which recomputes every claim and prints a RESULT line.
+- To rerun: Linux x86-64, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap); or Docker with the bundle's container.
+
+## How it's checked
+- Side-by-side testing: the Rust and your C run on the same generated inputs in separate processes, and every output byte is compared. You pick the seed.
+- Mutation testing: the Rust is broken on purpose in many small ways; tests that miss a break are reported by name.
+
+## Limits (what a PASS does not mean)
+- It is testing, not a formal proof. Inputs the generators never produce are not covered.
+- Where the C has undefined behavior, the Rust picks one defined answer, and the bundle documents which.
+
+## Links
+- Home: https://verimun.com/
+- Pilot: https://verimun.com/#pilot
+- Questions: https://verimun.com/#faq

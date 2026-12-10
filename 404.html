@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found | Verimun</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 4 L13 22 L23 4' fill='none' stroke='%230F1E2C' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='22' r='2.6' fill='%23B01E2E'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--paper:#F3F6F8;--sheet:#FFFFFF;--ink:#0F1E2C;--muted:#4F6172;--rule:#D3DCE3;--copper:#B01E2E;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root{--paper:#0C1620;--sheet:#122130;--ink:#E4ECF2;--muted:#9AAEBF;--rule:#24384A;--copper:#F2646F;color-scheme:dark}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;border-bottom:1px solid var(--rule)}
+.mark{display:flex;align-items:center;gap:10px;font:700 1.35rem/1 var(--display);letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.top nav a{color:var(--muted);font-size:.92rem}
+h1,h2{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-top:56px}
+h2{font-size:1.4rem;font-weight:600;margin-top:44px}
+p,ul{margin:14px 0 0;color:var(--muted)}
+ul{padding-left:1.1em;display:grid;gap:8px}
+.label{font:500 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:56px}
+.mono{font-family:var(--mono)}
+footer{margin-top:64px;border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:var(--muted)}
+</style>
+<style>.term{margin-top:28px;background:var(--ink);color:var(--paper);border-radius:4px;padding:16px 18px;font:400 .9rem/1.7 var(--mono);overflow-x:auto}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/" aria-label="Verimun home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 4 L13 22 L23 4" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.6" fill="var(--copper)"/></svg>
+      Verimun
+    </a>
+  </header>
+  <main>
+    <p class="label">404</p>
+    <h1 style="margin-top:14px">This page doesn't exist</h1>
+    <div class="term">$ ./verify.sh this-page<br>RESULT: FAIL — not found</div>
+    <p>The link may be old, or mistyped. Go to the <a href="/">home page</a>, read <a href="/about">about Verimun</a>, or <a href="/#partners">tell us about your library</a>.</p>
+  </main>
+</div>
+</body>
+</html>

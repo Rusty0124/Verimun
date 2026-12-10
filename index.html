@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Verimun</title>
+<title>C to Rust: safe Rust versions of your C libraries | Verimun</title>
 <meta name="description" content="Verimun translates C libraries into safe Rust and ships the evidence: a bundle your team reruns to compare the Rust against your original C.">
-<meta property="og:title" content="Verimun">
+<meta property="og:title" content="C to Rust: safe Rust versions of your C libraries | Verimun">
+<meta property="og:image" content="https://verimun.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Verimun: safe Rust versions of your C libraries, with evidence your security team can rerun.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://verimun.com/">
 <link rel="canonical" href="https://verimun.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 4 L13 22 L23 4' fill='none' stroke='%230F1E2C' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='22' r='2.6' fill='%23B01E2E'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#F3F6F8">
 <meta property="og:description" content="Safe Rust versions of your C libraries, with evidence your security team can rerun.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* Layout: an engineering deed. Cool paper, ink-blue type, one seal-red accent, hashes and RESULT lines as the decoration. */
 :root{
@@ -51,7 +56,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .top nav a{color:var(--muted);text-decoration:none;background:linear-gradient(var(--copper),var(--copper)) 0 100%/0 1.5px no-repeat;transition:background-size .2s ease,color .2s ease;padding-bottom:2px}
 .top nav a:hover{background-size:100% 1.5px}
 .top nav a:hover{color:var(--ink)}
-@media (max-width:620px){.top nav{display:none}}
+@media (max-width:620px){.top nav a{display:none}.top nav a.keep{display:inline}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-block:64px 56px}
@@ -87,6 +92,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .run{margin-top:44px}
 .run pre .ok{color:var(--pass)}
 .run pre .res{color:var(--pass);font-weight:500}
+.run pre .bad{color:#F2646F;font-weight:500}
 .run-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font:400 .85rem var(--body);color:var(--muted)}
 .run-meta b{font:500 1rem var(--mono);color:var(--ink)}
 
@@ -113,6 +119,8 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 
 /* sections */
 section{padding-block:64px;border-top:1px solid var(--rule)}
+section.short{padding-block:44px}
+section.short .section-head{margin-bottom:0}
 .section-head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:36px}
 .section-head > *{min-width:0}
 .section-head p{color:var(--muted);max-width:40em;margin-top:12px}
@@ -189,11 +197,131 @@ section{padding-block:64px;border-top:1px solid var(--rule)}
 .addr button{font:600 .85rem var(--body);background:none;border:1.5px solid var(--copper);color:var(--copper);border-radius:3px;padding:8px 12px;cursor:pointer}
 @media (max-width:860px){.partner{grid-template-columns:1fr}}
 
+/* phones (audit D2.5): more of each code line visible, a larger diagram */
+@media (max-width:520px){
+  .pane pre{font-size:.72rem;padding:12px}
+  .tree{font-size:.76rem;padding:16px}
+  .flow{padding:10px}
+  .pane-head{padding:8px 12px}
+}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--sheet);color:var(--ink);padding:8px 12px;border:1px solid var(--rule);border-radius:3px;z-index:20}
+.skip:focus{left:max(16px,env(safe-area-inset-left,0px))}
 footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Verimun",
+  "url": "https://verimun.com/",
+  "logo": "https://verimun.com/logo.png",
+  "description": "Verimun translates C libraries into safe Rust and ships the evidence: a bundle your team reruns to compare the Rust against your original C."
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Verimun one-library pilot",
+  "url": "https://verimun.com/#pilot",
+  "provider": {
+   "@type": "Organization",
+   "name": "Verimun"
+  },
+  "serviceType": "C-to-Rust translation with rerunnable evidence",
+  "description": "One C library translated into safe Rust (no unsafe code in the core, no dependencies), with an evidence bundle your security team reruns on its own machine: side-by-side testing against your original C on a seed you pick, mutation testing, and a RESULT line that states what was and wasn't covered. Fixed scope, paid once, NDA before any code changes hands."
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Can we use our own AI model or agent?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Verimun is agent-agnostic. The translator is a plug-in command, so it can be a commercial model, an open-source translator, or one you host in-house. The evidence is the same either way, because the checker judges only the Rust that comes out, never the agent that wrote it. So far our runs have used Claude; other agents plug into the same slot and get the same checks."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Where does our code go?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "That depends on the agent you choose. By default, translation runs through Anthropic's API, whose commercial terms say it doesn't train models on customer content. With a model you host, the translation doesn't need an outside AI provider at all. Either way the agent works inside a sandbox with no network of its own and never holds an API key. We sign an NDA before you send anything, and we'll name any provider before it ever sees your code."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Which libraries are a good fit?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image) and a JSON library (cJSON). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What happens when a check fails?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "You see it. A failing check is reported as FAIL with the input that shows the difference, never rounded up. We fix and rerun, or the function stays in C and the bundle marks it as not translated."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Who maintains the Rust afterwards?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "You can. It's plain safe Rust with no dependencies, and the tests ship with it, so your team can change it and rerun the same checks. If you'd rather we keep it current, that's the optional maintenance."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How long does a pilot take?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "We start with a scoping call, where we agree the functions in scope. For a library the size of cJSON, translation and evidence take a few days after that. A bigger library takes longer, and we'll give you an estimate on the scoping call, not after."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What do you need from us?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "The library's source (or the public version it's based on), a list of the functions that matter to you, a signed NDA, and one person for the scoping call. You don't need to write tests for us: the comparison runs against your own C."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Do you need our whole codebase?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Only the library being translated and its headers. The rest of your code never leaves your machines."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What does our machine need to rerun the check?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A Linux x86-64 machine with a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. With Docker you can use the bundle's container instead. The bundle builds offline and doesn't need our servers or an account."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is this a formal proof?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. It's testing on a very large number of generated inputs, plus mutation testing to show the tests have teeth. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head>
 <body>
+<a class="skip" href="#proof">Skip to content</a>
 
 <div class="wrap">
   <header class="top">
@@ -207,7 +335,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <a href="#bundle">What you receive</a>
       <a href="#limits">What it doesn't claim</a>
       <a href="#pilot">Pilot</a>
-      <a href="#partners">Design partners</a>
+      <a href="#partners" class="keep">Design partners</a>
     </nav>
   </header>
 
@@ -215,42 +343,17 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div>
       <p class="label">C to safe Rust, with evidence</p>
       <h1 style="margin-top:14px">Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
-      <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent works, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine.</p>
+      <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine.</p>
       <div class="hero-cta">
-        <a class="btn solid" href="#partners">Become a design partner today</a>
+        <a class="btn solid" href="#partners">Tell us about your library</a>
         <a class="btn ghost" href="#proof">See a real check</a>
       </div>
-      <p class="fact"><b>Any</b> translation agent · <b>#![forbid(unsafe_code)]</b> in the core · <b>zero</b> dependencies · checked against your C on a seed <b>you</b> pick</p>
+      <p class="fact"><b>Any</b> translation agent can plug in · <b>#![forbid(unsafe_code)]</b> in the core · <b>zero</b> dependencies · checked against your C on a seed <b>you</b> pick</p>
     </div>
 
     <figure class="flow" style="margin:0">
-      <svg viewBox="0 0 520 250" role="img" aria-label="Your C goes to a sealed translator with no network and no view of the tests. The Rust it writes is compared with your C by a separate checker, which prints a RESULT line.">
-        <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="arrowhead"/></marker></defs>
-        <!-- sealed box -->
-        <rect class="box-sealed" x="168" y="18" width="164" height="96" rx="4"/>
-        <text class="sealed-label" x="250" y="34" text-anchor="middle">SEALED: NO NETWORK, NO TESTS</text>
-        <!-- nodes -->
-        <g class="node"><rect x="18" y="44" width="104" height="44" rx="3"/><text x="70" y="64" text-anchor="middle">Your C</text><text class="sub" x="70" y="79" text-anchor="middle">cJSON.c</text></g>
-        <g class="node"><rect x="190" y="44" width="120" height="44" rx="3"/><text x="250" y="64" text-anchor="middle">Translator</text><text class="sub" x="250" y="79" text-anchor="middle">any AI agent</text></g>
-        <g class="node"><rect x="378" y="44" width="104" height="44" rx="3"/><text x="430" y="64" text-anchor="middle">Safe Rust</text><text class="sub" x="430" y="79" text-anchor="middle">forbid(unsafe)</text></g>
-        <g class="node"><rect x="190" y="128" width="120" height="44" rx="3"/><text x="250" y="148" text-anchor="middle">Checker</text><text class="sub" x="250" y="163" text-anchor="middle">fresh inputs</text></g>
-        <!-- edges -->
-        <path class="edge" d="M122 66 L188 66" marker-end="url(#ah)"/>
-        <path class="edge" d="M310 66 L376 66" marker-end="url(#ah)"/>
-        <path class="edge" d="M430 88 L430 150 L312 150" marker-end="url(#ah)"/>
-        <path class="edge" d="M70 88 L70 150 L188 150" marker-end="url(#ah)"/>
-        <text class="edge-label" x="78" y="122">same inputs</text>
-        <text class="edge-label" x="438" y="122">same inputs</text>
-        <path class="edge" d="M250 172 L250 192" marker-end="url(#ah)"/>
-        <!-- result -->
-        <rect class="result-bg" x="18" y="196" width="484" height="38" rx="3"/>
-        <text class="result-text" x="32" y="219"><tspan class="result-pass tick">RESULT: PASS</tspan> — your C and the Rust matched on every case</text>
-        <circle class="pulse" id="ball" r="5" cx="0" cy="0" opacity="0">
-          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.85;1"
-            path="M70 66 L250 66 L430 66 L430 150 L250 150 L250 196"/>
-          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.04;0.88;1"/>
-        </circle>
-      </svg>
+      <img src="flow.svg" width="520" height="250" alt="Diagram: your C goes to a sealed translator (any AI agent, no network, no view of the tests), which writes safe Rust. A separate checker runs your C and the Rust on the same inputs and prints a RESULT line, which you reproduce with verify.sh on your own machine." style="display:block;width:100%;height:auto">
+      <figcaption><b>Your C</b> → a <b>sealed translator</b> (any AI agent, no network, no view of the tests) → <b>safe Rust</b> → the <b>checker</b> runs both on the same inputs → a <b>RESULT</b> line you reproduce with <span class="mono">verify.sh</span> on <b>your machine</b>, with a seed you pick.</figcaption>
     </figure>
   </div>
 
@@ -259,7 +362,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <p class="label">One real function</p>
       <div>
         <h2>The same function, before and after</h2>
-        <p>This is cJSON's array-size function next to the Rust our translator wrote for it, unedited.</p>
+        <p>This is cJSON's array-size function next to the Rust our translator wrote for it, unedited. This bundle predates our current sandbox (November 2026); new translations run under it.</p>
       </div>
     </div>
     <div class="pair">
@@ -292,10 +395,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <div class="pane">
         <div class="pane-head"><span>Rust · json.rs</span><span>forbid(unsafe_code)</span></div>
 <pre><span class="cm">/// `cJSON_GetArraySize(array)` for a non-NULL `array`.</span>
-<span class="k">pub fn</span> get_array_size&lt;R: NodeRead&gt;(
-    r: &amp;R,
-    array: R::Id,
-) -&gt; Result&lt;i32, NotTranslated&gt; {
+<span class="k">pub fn</span> get_array_size&lt;R: NodeRead&gt;(r: &amp;R, array: R::Id) -&gt; Result&lt;i32, NotTranslated&gt; {
     <span class="k">let mut</span> size: usize = 0;
     <span class="k">let mut</span> c = r.child(array);
     <span class="k">while let</span> Some(k) = c {
@@ -333,6 +433,21 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
         <span>Every line recomputes a claim instead of trusting it. Excerpt from a real run.</span>
       </div>
     </div>
+
+    <div class="run">
+      <div class="pane">
+        <div class="pane-head"><span>$ ./verify.sh quick · a bundle we sabotaged</span><span>planted-bug control · 2026-11-24</span></div>
+<pre><span class="cm">...</span>
+<span class="bad">FAIL</span> [Q5] cj_parse fresh-seed differential: compared 43916 (at least 1), divergences 16, Rust panics 0; C crashes 0, C timeouts 0 (reported, not held against the Rust)
+<span class="cm">...</span>
+<span class="bad">FAIL</span> [Q5] any row, whatever its family: divergences 67, Rust panics 0 (in families ['cj_array', 'cj_parse', 'cj_parse_len', 'cj_parse_lo', 'cj_parse_opts'])
+<span class="cm">...</span>
+<span class="bad">RESULT: FAIL</span></pre>
+      </div>
+      <div class="run-meta">
+        <span>We planted a bug in the Rust and forged every claim in the bundle to hide it. The rerun found it anyway, because it compares fresh inputs instead of trusting stored results.</span>
+      </div>
+    </div>
   </section>
 
   <section id="how">
@@ -351,10 +466,21 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <div>
         <h3>Mutation testing</h3>
         <p>We deliberately break the Rust in many small ways and confirm the tests catch the breakage. A test suite that passes broken code is reported as weak, by name.</p>
+        <p>On our cJSON bundle the tests caught 576 deliberate breaks and missed 135, with 29 more timing out. That scores 77.4% by our strict count (cargo-mutants plus our own extra operators; 86.1% on cargo-mutants alone), under the 80% we require for "mutation-hardened", so the bundle claims only "differentially tested" and lists every miss by line.</p>
       </div>
       <div>
         <h3>A sealed, swappable translator</h3>
         <p>The translating agent is a plug-in. Whichever one you use works in a sandbox with no network, no shell and no copy of the tests, and its API key stays outside. It can't see how it will be graded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-now" class="short">
+    <div class="section-head">
+      <p class="label">Why teams ask now</p>
+      <div>
+        <h2>You're being asked for a memory-safety plan</h2>
+        <p>CISA and the FBI's secure-by-design guidance asks software makers with code in C and C++ to publish a memory-safety roadmap. The EU Cyber Resilience Act's security requirements apply in full from December 2027. A rerunnable artifact is something you can hand over: here is the C we moved, here is the Rust, rerun the comparison yourself.</p>
       </div>
     </div>
   </section>
@@ -364,7 +490,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <p class="label">What you receive</p>
       <div>
         <h2>One bundle you check on your own machine</h2>
-        <p>Not a report to trust. A folder you rerun. The checker runs the bundle's code in a locked-down box with no network and no view of your files, and we attack that box ourselves before every release.</p>
+        <p>Not a report to trust. A folder you rerun. The checker runs the bundle's code in a locked-down box with no network and no view of your files, and we've attacked that box ourselves in a dedicated red-team round.</p>
       </div>
     </div>
     <div class="bundle">
@@ -382,7 +508,7 @@ verimun-cjson/
       <ul>
         <li><b>The Rust</b><span>Safe Rust only, with unsafe code forbidden in the core and no outside dependencies. Unsafe code appears only in the thin C interface layer, and every block explains why it is sound.</span></li>
         <li><b>Your C</b><span>Pinned by hash, so you know exactly which version the Rust was compared against.</span></li>
-        <li><b>The tests</b><span>The input generators, the stored results and the mutation report, all readable.</span></li>
+        <li><b>The tests</b><span>The input generators and the stored results, plus the mutation report in full mode, all readable.</span></li>
         <li><b>The verdict</b><span>A RESULT line that says what was compared, on how many cases, and what was left out.</span></li>
       </ul>
     </div>
@@ -401,7 +527,7 @@ verimun-cjson/
         <h3>What a PASS means</h3>
         <ul>
           <li>On every generated case, the Rust and your C gave the same output.</li>
-          <li>The tests catch deliberate breakage, and the misses are listed.</li>
+          <li>In full mode, the tests are also checked against deliberate breakage, and every miss is listed.</li>
           <li>You reproduced it yourself, with a seed you chose.</li>
         </ul>
       </div>
@@ -412,6 +538,16 @@ verimun-cjson/
           <li>Where your C has undefined behavior, the Rust picks one defined answer, and we document which.</li>
           <li>So far the translator has been Claude. The checker judges only the output, so other models can plug in, but none has been tested yet.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="different" class="short">
+    <div class="section-head">
+      <p class="label">How we're different</p>
+      <div>
+        <h2>Where we differ, on purpose</h2>
+        <p>Most C-to-Rust services translate with their own pipeline and then show you their own proof. Ours doesn't care who translated: the checker judges only the Rust that comes out, against your C, on your machine.</p>
       </div>
     </div>
   </section>
@@ -451,7 +587,7 @@ verimun-cjson/
       </details>
       <details>
         <summary>Where does our code go?</summary>
-        <p>That depends on the agent you choose. By default, translation runs through Anthropic's API, which does not train on API data. With a model you host, the translation doesn't need an outside AI provider at all. Either way the agent works inside a sandbox with no network of its own and never holds an API key. We sign an NDA before you send anything, and we'll name any provider before it ever sees your code.</p>
+        <p>That depends on the agent you choose. By default, translation runs through Anthropic's API, whose <a href="https://www.anthropic.com/legal/commercial-terms">commercial terms</a> say it doesn't train models on customer content. With a model you host, the translation doesn't need an outside AI provider at all. Either way the agent works inside a sandbox with no network of its own and never holds an API key. We sign an NDA before you send anything, and we'll name any provider before it ever sees your code.</p>
       </details>
       <details>
         <summary>Which libraries are a good fit?</summary>
@@ -466,6 +602,22 @@ verimun-cjson/
         <p>You can. It's plain safe Rust with no dependencies, and the tests ship with it, so your team can change it and rerun the same checks. If you'd rather we keep it current, that's the optional maintenance.</p>
       </details>
       <details>
+        <summary>How long does a pilot take?</summary>
+        <p>We start with a scoping call, where we agree the functions in scope. For a library the size of cJSON, translation and evidence take a few days after that. A bigger library takes longer, and we'll give you an estimate on the scoping call, not after.</p>
+      </details>
+      <details>
+        <summary>What do you need from us?</summary>
+        <p>The library's source (or the public version it's based on), a list of the functions that matter to you, a signed NDA, and one person for the scoping call. You don't need to write tests for us: the comparison runs against your own C.</p>
+      </details>
+      <details>
+        <summary>Do you need our whole codebase?</summary>
+        <p>No. Only the library being translated and its headers. The rest of your code never leaves your machines.</p>
+      </details>
+      <details>
+        <summary>What does our machine need to rerun the check?</summary>
+        <p>A Linux x86-64 machine with a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. With Docker you can use the bundle's container instead. The bundle builds offline and doesn't need our servers or an account.</p>
+      </details>
+      <details>
         <summary>Is this a formal proof?</summary>
         <p>No. It's testing on a very large number of generated inputs, plus mutation testing to show the tests have teeth. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself.</p>
       </details>
@@ -476,9 +628,9 @@ verimun-cjson/
     <div class="partner">
       <div>
         <p class="label">Design partners</p>
-        <h2 style="margin-top:12px">We're working with a few teams first</h2>
+        <h2 style="margin-top:12px">We're looking for a few teams to work with first</h2>
         <p>Verimun is in a private pilot. If you maintain a C library you'd like in Rust, such as a parser, a codec or a protocol handler, we'll translate it and you keep the evidence. In return, we ask for your honest feedback.</p>
-        <p>Tell us a little about your library and we'll reply within two business days.</p>
+        <p>Tell us a little about your library. What happens next: we reply within two business days to set up a scoping call, and we sign an NDA before you send any code. <a href="/privacy">How we handle what you send.</a></p>
       </div>
       <form class="contact" id="contact" action="https://formspree.io/f/xdaozled" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Verimun design partner request">
@@ -490,49 +642,21 @@ verimun-cjson/
         <label for="f-lib">Which C library?<input id="f-lib" name="library" placeholder="e.g. an in-house image decoder, about 8,000 lines"></label>
         <label for="f-msg">Anything else<textarea id="f-msg" name="message" rows="4"></textarea></label>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <button type="submit" class="btn solid" id="f-send">Become one today</button>
+        <button type="submit" class="btn solid" id="f-send">Send</button>
         <p class="status" id="f-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 
   <footer>
-    <span>Verimun · verified, and fortified</span>
+    <span>Verimun · C to Rust, safe and tested</span>
+    <span><a href="/about">About Verimun</a> · <a href="/#partners">Contact us</a> · <a href="/privacy">Privacy</a></span>
     <span>cJSON excerpt © Dave Gamble and cJSON contributors, MIT licence</span>
     <span class="mono">verimun.com</span>
   </footer>
 </div>
 
-<script>
-// Reduced motion: drop the moving ball, keep the diagram still.
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) { var b = document.getElementById("ball"); if (b) b.remove(); }
 
-// Contact form: Formspree forwards each submission to lanceshaffer@verimun.com.
-// The form's action attribute is the no-JavaScript fallback; this script sends the same data without leaving the page.
-var ENDPOINT = "https://formspree.io/f/xdaozled";
-var form = document.getElementById("contact"), statusEl = document.getElementById("f-status"), send = document.getElementById("f-send");
-function say(msg, cls) { statusEl.textContent = msg; statusEl.className = "status" + (cls ? " " + cls : ""); }
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  var name = form.elements.name, email = form.elements.email, bad = null;
-  [name, email].forEach(function (f) { f.removeAttribute("aria-invalid"); });
-  if (!name.value.trim()) bad = name;
-  else if (!email.validity.valid || !email.value.trim()) bad = email;
-  if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); say(bad === name ? "Please add your name." : "Please add a work email we can reply to.", "err"); return; }
-  if (!ENDPOINT) { say("Nothing was sent: this form isn't connected yet. Please email lanceshaffer@verimun.com instead.", "err"); return; }
-  send.disabled = true; say("Sending...");
-  fetch(ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
-    .then(function (r) {
-      if (r.ok) { form.reset(); say("Thanks. We'll reply within two business days.", "ok"); return; }
-      return r.json().catch(function () { return {}; }).then(function (d) {
-        var msg = d && d.errors && d.errors.length ? d.errors.map(function (x) { return x.message; }).join(" ") : "";
-        say(msg ? "That didn't go through: " + msg : "That didn't go through. Please try again in a minute.", "err");
-      });
-    })
-    .catch(function () { say("That didn't go through. Please try again in a minute.", "err"); })
-    .finally(function () { send.disabled = false; });
-});
-</script>
-
+<script src="/site.js" defer></script>
 </body>
 </html>
