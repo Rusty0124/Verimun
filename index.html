@@ -364,7 +364,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <p class="label">One real function</p>
       <div>
         <h2>The same function, before and after</h2>
-        <p>This is cJSON's array-size function next to the Rust our translator wrote for it, unedited. This bundle predates our current sandbox (November 2026); new translations run under it.</p>
+        <p>This is cJSON's array-size function next to the Rust our translator wrote for it, unedited. Built 2026-12-11 in our current sandbox, on the first attempt.</p>
       </div>
     </div>
     <div class="pair">
@@ -395,14 +395,14 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 }</pre>
       </div>
       <div class="pane">
-        <div class="pane-head"><span>Rust · json.rs</span><span>forbid(unsafe_code)</span></div>
+        <div class="pane-head"><span>Rust · lib.rs</span><span>forbid(unsafe_code)</span></div>
 <pre><span class="cm">/// `cJSON_GetArraySize(array)` for a non-NULL `array`.</span>
 <span class="k">pub fn</span> get_array_size&lt;R: NodeRead&gt;(r: &amp;R, array: R::Id) -&gt; Result&lt;i32, NotTranslated&gt; {
     <span class="k">let mut</span> size: usize = 0;
     <span class="k">let mut</span> c = r.child(array);
-    <span class="k">while let</span> Some(k) = c {
+    <span class="k">while let</span> Some(x) = c {
         <span class="hl">size = size.wrapping_add(1);</span>
-        c = r.next(k);
+        c = r.next(x);
     }
     Ok(size <span class="k">as</span> i32)
 }</pre>
@@ -415,22 +415,23 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
     <div class="run">
       <div class="pane">
-        <div class="pane-head"><span>$ ./verify.sh quick</span><span>cJSON test bundle · 2026-12-06</span></div>
+        <div class="pane-head"><span>$ ./verify.sh quick</span><span>cJSON test bundle · 2026-12-11</span></div>
 <pre><span class="ok">PASS</span> [Q1] manifest present: claimed True, recomputed True
 <span class="ok">PASS</span> [Q1] listed files with another sha256: claimed 0, recomputed 0
 <span class="ok">PASS</span> [Q1] files not listed: claimed 0, recomputed 0
 <span class="ok">PASS</span> [Q2] c/cJSON.c: claimed 298581a04a36c016, recomputed 298581a04a36c016
 <span class="ok">PASS</span> [Q2] (iv) the core is plain safe Rust (forbid line, Cargo.toml, no build script, allowlist): claimed True, recomputed True
+<span class="ok">PASS</span> [Q2] (iv) the core's build read only rust/core/src (its dep-info, from a build of the core alone): recomputed True
 <span class="ok">PASS</span> [Q3] the C oracle workers, the Rust core, shim and harness build offline: claimed True, recomputed True
-<span class="ok">PASS</span> [Q4] cj_array gen compared: claimed 33704, recomputed 33704
-<span class="ok">PASS</span> [Q4] cj_object gen compared: claimed 33074, recomputed 33074
-<span class="ok">PASS</span> [Q4] cj_parse gen compared: claimed 33196, recomputed 33196
-<span class="ok">PASS</span> [Q4] interop passed: claimed True, recomputed True
+<span class="ok">PASS</span> [Q4] cj_array gen compared: claimed 33394, recomputed 33394
+<span class="ok">PASS</span> [Q4] cj_object gen compared: claimed 33198, recomputed 33198
+<span class="ok">PASS</span> [Q4] cj_parse gen compared: claimed 33379, recomputed 33379
+<span class="ok">PASS</span> [Q4] cj_parse_len gen compared: claimed 33515, recomputed 33515
 <span class="cm">...</span>
 <span class="res">RESULT: PASS — claims reproduce; verdict: differentially tested (all 6 functions)</span></pre>
       </div>
       <div class="run-meta">
-        <span><b>163</b> checks passed</span>
+        <span><b>165</b> checks passed</span>
         <span><b>0</b> failed</span>
         <span>Every line recomputes a claim instead of trusting it. Excerpt from a real run.</span>
       </div>
@@ -468,7 +469,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <div>
         <h3>Mutation testing</h3>
         <p>We deliberately break the Rust in many small ways and confirm the tests catch the breakage. A test suite that passes broken code is reported as weak, by name.</p>
-        <p>On our cJSON bundle the tests caught 576 deliberate breaks and missed 135, with 29 more timing out. That scores 77.4% by our strict count (cargo-mutants plus our own extra operators; 86.1% on cargo-mutants alone), under the 80% we require for "mutation-hardened", so the bundle claims only "differentially tested" and lists every miss by line.</p>
+        <p>On our cJSON bundle, cargo-mutants made 385 deliberate breaks that compiled. The tests caught 330 and missed 47, and 8 more timed out: 85.7%, counting every timeout as a miss. The bundle still claims only "differentially tested".</p>
       </div>
       <div>
         <h3>A sealed, swappable translator</h3>
