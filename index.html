@@ -163,6 +163,8 @@ section.short .section-head{margin-bottom:0}
 .contact .row2 > *{min-width:0}
 @media (max-width:520px){.contact .row2{grid-template-columns:1fr}}
 .contact label{display:grid;gap:6px;font:500 .85rem var(--body);color:var(--ink)}
+.contact input{min-height:44px}
+.btn{min-height:44px;box-sizing:border-box}
 .contact input,.contact textarea{font:400 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:10px 12px;width:100%;box-sizing:border-box}
 .contact input:focus,.contact textarea:focus{outline:2px solid var(--copper);outline-offset:0;border-color:var(--copper)}
 .contact [aria-invalid="true"]{border-color:var(--copper)}
@@ -256,7 +258,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "Which libraries are a good fit?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image) and a JSON library (cJSON). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call."
+     "text": "Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image, about 8,000 lines of C) and a JSON library (cJSON, about 3,200 lines). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call."
     }
    },
    {
@@ -341,7 +343,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <div class="hero">
     <div>
-      <p class="label">C to safe Rust, with evidence</p>
+      <p class="label">C to safe Rust, with evidence · parsers, decoders, codecs, file and protocol formats</p>
       <h1 style="margin-top:14px">Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
       <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine.</p>
       <div class="hero-cta">
@@ -460,7 +462,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     </div>
     <div class="grid3">
       <div>
-        <h3>Side-by-side testing</h3>
+        <h3>Differential testing</h3>
         <p>The Rust and your original C run on the same generated inputs, in separate processes, and every output byte is compared. You pick the random seed, so we can't have tuned the inputs in advance.</p>
       </div>
       <div>
@@ -591,7 +593,7 @@ verimun-cjson/
       </details>
       <details>
         <summary>Which libraries are a good fit?</summary>
-        <p>Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image) and a JSON library (cJSON). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call.</p>
+        <p>Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image, about 8,000 lines of C) and a JSON library (cJSON, about 3,200 lines). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call.</p>
       </details>
       <details>
         <summary>What happens when a check fails?</summary>

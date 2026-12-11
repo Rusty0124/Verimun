@@ -15,7 +15,7 @@
 - To rerun: Linux x86-64, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap); or Docker with the bundle's container.
 
 ## How it's checked
-- Side-by-side testing: the Rust and your C run on the same generated inputs in separate processes, and every output byte is compared. You pick the seed.
+- Differential testing: the Rust and your C run on the same generated inputs in separate processes, and every output byte is compared. You pick the seed.
 - Mutation testing: the Rust is broken on purpose in many small ways; tests that miss a break are reported by name.
 
 ## Limits (what a PASS does not mean)
