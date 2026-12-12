@@ -1,6 +1,6 @@
 // verimun.com page script (moved out of the HTML so the CSP can drop unsafe-inline for scripts)
 
-// Contact form: Formspree forwards each submission to lanceshaffer@verimun.com.
+// Contact form: Formspree forwards each submission to us by email.
 // The form's action attribute is the no-JavaScript fallback; this script sends the same data without leaving the page.
 var ENDPOINT = "https://formspree.io/f/xdaozled";
 var form = document.getElementById("contact"), statusEl = document.getElementById("f-status"), send = document.getElementById("f-send");
@@ -12,7 +12,6 @@ form.addEventListener("submit", function (e) {
   if (!name.value.trim()) bad = name;
   else if (!email.validity.valid || !email.value.trim()) bad = email;
   if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); say(bad === name ? "Please add your name." : "Please add a work email we can reply to.", "err"); return; }
-  if (!ENDPOINT) { say("Nothing was sent: this form isn't connected yet. Please email lanceshaffer@verimun.com instead.", "err"); return; }
   send.disabled = true; say("Sending...");
   fetch(ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
     .then(function (r) {
