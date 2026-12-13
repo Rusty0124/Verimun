@@ -239,6 +239,14 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
   "mainEntity": [
    {
     "@type": "Question",
+    "name": "We already compare our port with the original. Why use Verimun?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so the inputs can't have been tuned in advance. Mutation testing shows the tests would catch a wrong port, and every miss is listed. Then you rerun the whole thing in a sandbox on your own machine."
+    }
+   },
+   {
+    "@type": "Question",
     "name": "Can we use our own AI model or agent?",
     "acceptedAnswer": {
      "@type": "Answer",
@@ -589,6 +597,10 @@ verimun-cjson/
       </div>
     </div>
     <div class="faq">
+      <details>
+        <summary>We already compare our port with the original. Why use Verimun?</summary>
+        <p>Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so the inputs can't have been tuned in advance. Mutation testing shows the tests would catch a wrong port, and every miss is listed. Then you rerun the whole thing in a sandbox on your own machine.</p>
+      </details>
       <details>
         <summary>Can we use our own AI model or agent?</summary>
         <p>Yes. Verimun is agent-agnostic. The translator is a plug-in command, so it can be a commercial model, an open-source translator, or one you host in-house. The evidence is the same either way, because the checker judges only the Rust that comes out, never the agent that wrote it. So far our runs have used Claude; other agents plug into the same slot and get the same checks.</p>
