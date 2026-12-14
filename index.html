@@ -99,6 +99,9 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .run pre .bad{color:#F2646F;font-weight:500}
 .run-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font:400 .85rem var(--body);color:var(--muted)}
 .run-meta b{font:500 1rem var(--mono);color:var(--ink)}
+.rerun-own{margin-top:28px;padding:18px 22px;border-left:3px solid var(--copper);background:var(--sheet);max-width:46em}
+.rerun-own p{margin:0;color:var(--muted)}
+.rerun-own a{font-weight:600}
 
 /* the flow: C -> sealed translator -> Rust -> checker -> RESULT */
 .flow{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:22px}
@@ -470,6 +473,9 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
         <span>We planted a bug in the Rust and forged every claim in the bundle to hide it. The rerun found it anyway, because it compares fresh inputs instead of trusting stored results.</span>
       </div>
     </div>
+    <div class="rerun-own">
+      <p><b>Run the check yourself.</b> The checker and a cJSON sample are open source: <a href="https://github.com/Rusty0124/verimun-showcase">verimun-showcase on GitHub</a>. One command, about 30 minutes on a desktop, no network. cJSON is the first sample bundle, and more are coming.</p>
+    </div>
   </section>
 
   <section id="how">
@@ -678,7 +684,7 @@ verimun-cjson/
 
   <footer>
     <span>Verimun · C to Rust, safe and tested</span>
-    <span><a href="/about">About Verimun</a> · <a href="/#partners">Contact us</a> · <a href="/privacy">Privacy</a></span>
+    <span><a href="/about">About Verimun</a> · <a href="/#partners">Contact us</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/Rusty0124/verimun-showcase">GitHub</a></span>
     <span>cJSON excerpt © Dave Gamble and cJSON contributors, MIT licence</span>
     <span class="mono">verimun.com</span>
   </footer>
