@@ -227,14 +227,14 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
  {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Verimun one-library pilot",
+  "name": "Verimun pilot",
   "url": "https://verimun.com/#pilot",
   "provider": {
    "@type": "Organization",
    "name": "Verimun"
   },
   "serviceType": "C-to-Rust translation with rerunnable evidence",
-  "description": "One C library translated into safe Rust (no unsafe code in the core, no dependencies), with an evidence bundle your security team reruns on its own machine: side-by-side testing against your original C on a seed you pick, mutation testing, and a RESULT line that states what was and wasn't covered. Fixed scope, paid once, NDA before any code changes hands."
+  "description": "A free pilot for the first three teams: we check your own Rust port against your C, or translate up to three functions of your C library into safe Rust (no unsafe code in the core, no dependencies), with evidence your security team reruns on its own machine. Full libraries are fixed scope, paid once. NDA before any code changes hands."
  },
  {
   "@context": "https://schema.org",
@@ -293,7 +293,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "How long does a pilot take?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "We start with a scoping call, where we agree the functions in scope. For a library the size of cJSON, translation and evidence take a few days after that. A bigger library takes longer, and we'll give you an estimate on the scoping call, not after."
+     "text": "We start with a scoping call, where we agree the functions in scope. For up to three functions, translation and evidence take a few days after that. A full library takes longer, and we'll give you an estimate and a price on the scoping call, not after."
     }
    },
    {
@@ -575,8 +575,8 @@ verimun-cjson/
     <div class="section-head">
       <p class="label">How a pilot works</p>
       <div>
-        <h2>One library, a fixed scope, and you keep everything</h2>
-        <p>No open-ended engagement. We agree on one library up front, and you decide what happens next after you've rerun the evidence yourself.</p>
+        <h2>A small, fixed scope, and you keep everything</h2>
+        <p>No open-ended engagement. We agree on the scope up front, and you decide what happens next after you've rerun the evidence yourself.</p>
       </div>
     </div>
     <ol class="steps">
@@ -626,7 +626,7 @@ verimun-cjson/
       </details>
       <details>
         <summary>How long does a pilot take?</summary>
-        <p>We start with a scoping call, where we agree the functions in scope. For a library the size of cJSON, translation and evidence take a few days after that. A bigger library takes longer, and we'll give you an estimate on the scoping call, not after.</p>
+        <p>We start with a scoping call, where we agree the functions in scope. For up to three functions, translation and evidence take a few days after that. A full library takes longer, and we'll give you an estimate and a price on the scoping call, not after.</p>
       </details>
       <details>
         <summary>What do you need from us?</summary>
@@ -652,7 +652,7 @@ verimun-cjson/
       <div>
         <p class="label">Design partners</p>
         <h2 style="margin-top:12px">We're looking for a few teams to work with first</h2>
-        <p>Verimun is in a private pilot. If you maintain a C library you'd like in Rust, such as a parser, a codec or a protocol handler, we'll translate it and you keep the evidence. In return, we ask for your honest feedback.</p>
+        <p>Verimun is in a private pilot. The first three teams get a free pilot: we check your own Rust port against your C with our checker, or we translate up to three functions of your C library (a parser, a codec or a protocol handler), and you keep the evidence. In return, we ask to name you as a reference, for a feedback call at the end, and to agree a price for any follow-on work before we start.</p>
         <p>Tell us a little about your library. What happens next: we reply within two business days to set up a scoping call, and we sign an NDA before you send any code. <a href="/privacy">How we handle what you send.</a></p>
       </div>
       <form class="contact" id="contact" action="https://formspree.io/f/xdaozled" method="POST" novalidate>
