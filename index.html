@@ -27,16 +27,17 @@
 :root{
   --paper:#F3F6F8; --sheet:#FFFFFF; --ink:#0F1E2C; --muted:#4F6172; --rule:#D3DCE3;
   --copper:#B01E2E; --pass:#1F7A4D; --term:#0F1E2C; --termfg:#D8E4EC; --termdim:#7F93A5;
+  --termpass:#3FB97A; --termred:#F0707A;
   --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#0C1620; --sheet:#122130; --ink:#E4ECF2; --muted:#9AAEBF; --rule:#24384A;
-  --copper:#F2646F; --pass:#5CC48E; --term:#07111A; --termfg:#D8E4EC; --termdim:#7F93A5; color-scheme:dark}}
+  --copper:#F2646F; --pass:#5CC48E; --term:#07111A; --termfg:#D8E4EC; --termdim:#7F93A5; --termpass:#5CC48E; --termred:#F2646F; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0C1620; --sheet:#122130; --ink:#E4ECF2; --muted:#9AAEBF; --rule:#24384A;
-  --copper:#F2646F; --pass:#5CC48E; --term:#07111A; --termfg:#D8E4EC; --termdim:#7F93A5; color-scheme:dark}
+  --copper:#F2646F; --pass:#5CC48E; --term:#07111A; --termfg:#D8E4EC; --termdim:#7F93A5; --termpass:#5CC48E; --termred:#F2646F; color-scheme:dark}
 
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -93,8 +94,8 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .note p{color:var(--muted);max-width:44em}
 @media (max-width:860px){.pair{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}}
 .run{margin-top:44px}
-.run pre .ok{color:var(--pass)}
-.run pre .res{color:var(--pass);font-weight:500}
+.run pre .ok{color:var(--termpass)}
+.run pre .res{color:var(--termpass);font-weight:500}
 .run pre .bad{color:#F2646F;font-weight:500}
 .run-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font:400 .85rem var(--body);color:var(--muted)}
 .run-meta b{font:500 1rem var(--mono);color:var(--ink)}
@@ -139,8 +140,8 @@ section.short .section-head{margin-bottom:0}
 .bundle > *{min-width:0}
 .tree{background:var(--term);color:var(--termfg);border-radius:4px;padding:20px 22px;font:400 .86rem/1.75 var(--mono);overflow-x:auto;white-space:pre}
 .tree .d{color:var(--termdim)}
-.tree .c{color:var(--copper)}
-.tree .p{color:var(--pass);font-weight:500}
+.tree .c{color:var(--termred)}
+.tree .p{color:var(--termpass);font-weight:500}
 .bundle ul{margin:0;padding:0;list-style:none;display:grid;gap:18px}
 .bundle li{display:grid;grid-template-columns:140px 1fr;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:16px}
 .bundle li > *{min-width:0}
@@ -338,7 +339,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
 <div class="wrap">
   <header class="top">
-    <div class="mark" aria-label="Verimun">
+    <div class="mark" role="img" aria-label="Verimun">
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 4 L13 22 L23 4" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.6" fill="var(--copper)"/></svg>
       Verimun
     </div>
@@ -351,6 +352,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <a href="#partners" class="keep">Design partners</a>
     </nav>
   </header>
+
+<main id="main">
 
   <div class="hero">
     <div>
@@ -381,7 +384,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div class="pair">
       <div class="pane">
         <div class="pane-head"><span>C · cJSON.c</span><span>original</span></div>
-<pre><span class="k">CJSON_PUBLIC</span>(int) cJSON_GetArraySize(const cJSON *array)
+<pre tabindex="0"><span class="k">CJSON_PUBLIC</span>(int) cJSON_GetArraySize(const cJSON *array)
 {
     cJSON *child = NULL;
     size_t size = 0;
@@ -407,7 +410,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       </div>
       <div class="pane">
         <div class="pane-head"><span>Rust · lib.rs</span><span>forbid(unsafe_code)</span></div>
-<pre><span class="cm">/// `cJSON_GetArraySize(array)` for a non-NULL `array`.
+<pre tabindex="0"><span class="cm">/// `cJSON_GetArraySize(array)` for a non-NULL `array`.
 /// (NULL is handled one layer up, in the safe-Rust adapter:
 /// `array.map_or(0, ...)` returns 0, as the C does.)</span>
 <span class="k">pub fn</span> get_array_size&lt;R: NodeRead&gt;(r: &amp;R, array: R::Id) -&gt; Result&lt;i32, NotTranslated&gt; {
@@ -429,7 +432,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div class="run">
       <div class="pane">
         <div class="pane-head"><span>$ ./verify.sh quick</span><span>cJSON test bundle · 2026-12-11</span></div>
-<pre><span class="ok">PASS</span> [Q1] manifest present: claimed True, recomputed True
+<pre tabindex="0"><span class="ok">PASS</span> [Q1] manifest present: claimed True, recomputed True
 <span class="ok">PASS</span> [Q1] listed files with another sha256: claimed 0, recomputed 0
 <span class="ok">PASS</span> [Q1] files not listed: claimed 0, recomputed 0
 <span class="ok">PASS</span> [Q2] c/cJSON.c: claimed 298581a04a36c016, recomputed 298581a04a36c016
@@ -456,7 +459,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div class="run">
       <div class="pane">
         <div class="pane-head"><span>$ ./verify.sh quick · a bundle we sabotaged</span><span>planted-bug control · 2026-11-24</span></div>
-<pre><span class="cm">...</span>
+<pre tabindex="0"><span class="cm">...</span>
 <span class="bad">FAIL</span> [Q5] cj_parse fresh-seed differential: compared 43916 (at least 1), divergences 16, Rust panics 0; C crashes 0, C timeouts 0 (reported, not held against the Rust)
 <span class="cm">...</span>
 <span class="bad">FAIL</span> [Q5] any row, whatever its family: divergences 67, Rust panics 0 (in families ['cj_array', 'cj_parse', 'cj_parse_len', 'cj_parse_lo', 'cj_parse_opts'])
@@ -670,6 +673,8 @@ verimun-cjson/
       </form>
     </div>
   </section>
+
+</main>
 
   <footer>
     <span>Verimun · C to Rust, safe and tested</span>
