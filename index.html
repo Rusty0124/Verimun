@@ -89,17 +89,17 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .pane-head{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid color-mix(in srgb,var(--termdim) 35%,transparent);font:500 .74rem/1.2 var(--mono);letter-spacing:.06em;color:var(--termdim);text-transform:uppercase}
 .pane pre{margin:0;padding:16px;overflow-x:auto;font:400 .82rem/1.7 var(--mono);color:var(--termfg)}
 .pane .k{color:#8FB8DE}.pane .cm{color:var(--termdim);font-style:italic}.pane .hl{background:color-mix(in srgb,var(--copper) 28%,transparent);border-radius:2px;padding:0 2px}
-.note{margin-top:22px;display:grid;grid-template-columns:220px 1fr;gap:32px}
+.note{margin-top:22px;max-width:46em}
 .note > *{min-width:0}
 .note p{color:var(--muted);max-width:44em}
-@media (max-width:860px){.pair{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}}
+@media (max-width:860px){.pair{grid-template-columns:1fr}}
 .run{margin-top:44px}
 .run pre .ok{color:var(--termpass)}
 .run pre .res{color:var(--termpass);font-weight:500}
 .run pre .bad{color:#F2646F;font-weight:500}
 .run-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font:400 .85rem var(--body);color:var(--muted)}
 .run-meta b{font:500 1rem var(--mono);color:var(--ink)}
-.rerun-own{margin-top:28px;padding:18px 22px;border-left:3px solid var(--copper);background:var(--sheet);max-width:46em}
+.rerun-own{margin-top:28px;padding:18px 22px;border-radius:6px;background:var(--sheet);max-width:46em}
 .rerun-own p{margin:0;color:var(--muted)}
 .rerun-own a{font-weight:600}
 
@@ -128,10 +128,10 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 section{padding-block:64px;border-top:1px solid var(--rule)}
 section.short{padding-block:44px}
 section.short .section-head{margin-bottom:0}
-.section-head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:36px}
+.section-head{max-width:46em;margin-bottom:36px}
 .section-head > *{min-width:0}
 .section-head p{color:var(--muted);max-width:40em;margin-top:12px}
-@media (max-width:760px){.section-head{grid-template-columns:1fr;gap:10px}}
+
 
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .grid3 > div{min-width:0;border-top:2px solid var(--ink);padding-top:16px}
@@ -215,6 +215,7 @@ section.short .section-head{margin-bottom:0}
 }
 .skip{position:absolute;left:-9999px;top:8px;background:var(--sheet);color:var(--ink);padding:8px 12px;border:1px solid var(--rule);border-radius:3px;z-index:20}
 .skip:focus{left:max(16px,env(safe-area-inset-left,0px))}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -347,7 +348,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       Verimun
     </div>
     <nav aria-label="Sections">
-      <a href="#proof">A real check</a>
+      <a href="#proof">See a check</a>
       <a href="#how">How it's checked</a>
       <a href="#bundle">What you receive</a>
       <a href="#limits">What it doesn't claim</a>
@@ -360,14 +361,13 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <div class="hero">
     <div>
-      <p class="label">C to safe Rust, with evidence · parsers, decoders, codecs, file and protocol formats</p>
-      <h1 style="margin-top:14px">Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
+      <h1>Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
       <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine.</p>
       <div class="hero-cta">
         <a class="btn solid" href="#partners">Tell us about your library</a>
-        <a class="btn ghost" href="#proof">See a real check</a>
+        <a class="btn ghost" href="#proof">See a check run</a>
       </div>
-      <p class="fact"><b>Any</b> translation agent can plug in · <b>#![forbid(unsafe_code)]</b> in the core · <b>zero</b> dependencies · checked against your C on a seed <b>you</b> pick</p>
+      <p class="fact"><b>Any</b> translation agent can plug in, <b>#![forbid(unsafe_code)]</b> in the core, <b>zero</b> dependencies, and checked against your C on a seed <b>you</b> pick.</p>
     </div>
 
     <figure class="flow" style="margin:0">
@@ -378,7 +378,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <section id="proof">
     <div class="section-head">
-      <p class="label">One real function</p>
       <div>
         <h2>The same function, before and after</h2>
         <p>This is cJSON's array-size function next to the Rust our translator wrote for it, unedited. Built 2026-12-11 in our current sandbox, on the first attempt.</p>
@@ -386,7 +385,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     </div>
     <div class="pair">
       <div class="pane">
-        <div class="pane-head"><span>C · cJSON.c</span><span>original</span></div>
+        <div class="pane-head"><span>cJSON.c (C)</span><span>original</span></div>
 <pre tabindex="0"><span class="k">CJSON_PUBLIC</span>(int) cJSON_GetArraySize(const cJSON *array)
 {
     cJSON *child = NULL;
@@ -412,7 +411,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 }</pre>
       </div>
       <div class="pane">
-        <div class="pane-head"><span>Rust · lib.rs</span><span>forbid(unsafe_code)</span></div>
+        <div class="pane-head"><span>lib.rs (Rust)</span><span>forbid(unsafe_code)</span></div>
 <pre tabindex="0"><span class="cm">/// `cJSON_GetArraySize(array)` for a non-NULL `array`.
 /// (NULL is handled one layer up, in the safe-Rust adapter:
 /// `array.map_or(0, ...)` returns 0, as the C does.)</span>
@@ -428,13 +427,12 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       </div>
     </div>
     <div class="note">
-      <p class="label">Why it wraps</p>
       <p>The C comment admits the counter can overflow. The Rust keeps that exact behavior with <span class="mono">wrapping_add</span>, because the job is to match your C, quirks included. Where the C has undefined behavior, we pick one defined answer and write down which.</p>
     </div>
 
     <div class="run">
       <div class="pane">
-        <div class="pane-head"><span>$ ./verify.sh quick</span><span>cJSON test bundle · 2026-12-11</span></div>
+        <div class="pane-head"><span>$ ./verify.sh quick</span><span>cJSON test bundle, 2026-12-11</span></div>
 <pre tabindex="0"><span class="ok">PASS</span> [Q1] manifest present: claimed True, recomputed True
 <span class="ok">PASS</span> [Q1] listed files with another sha256: claimed 0, recomputed 0
 <span class="ok">PASS</span> [Q1] files not listed: claimed 0, recomputed 0
@@ -455,13 +453,13 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <div class="run-meta">
         <span><b>165</b> checks passed</span>
         <span><b>0</b> failed</span>
-        <span>Every line recomputes a claim instead of trusting it. Excerpt from a real run of the bundle's own verifier, verify.sh, 2026-12-11.</span>
+        <span>Every line recomputes a claim instead of trusting it. Excerpt from a run of the bundle's own verifier, verify.sh, 2026-12-11.</span>
       </div>
     </div>
 
     <div class="run">
       <div class="pane">
-        <div class="pane-head"><span>$ ./verify.sh quick · a bundle we sabotaged</span><span>planted-bug control · 2026-11-24</span></div>
+        <div class="pane-head"><span>$ ./verify.sh quick (a bundle we sabotaged)</span><span>planted-bug control, 2026-11-24</span></div>
 <pre tabindex="0"><span class="cm">...</span>
 <span class="bad">FAIL</span> [Q5] cj_parse fresh-seed differential: compared 43916 (at least 1), divergences 16, Rust panics 0; C crashes 0, C timeouts 0 (reported, not held against the Rust)
 <span class="cm">...</span>
@@ -480,7 +478,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <section id="how">
     <div class="section-head">
-      <p class="label">How it's checked</p>
       <div>
         <h2>Three kinds of evidence, all rerunnable</h2>
         <p>Every claim in a bundle comes from a test you can run again. If a test fails, the bundle says FAIL. We don't round it up.</p>
@@ -505,7 +502,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <section id="why-now" class="short">
     <div class="section-head">
-      <p class="label">Why teams ask now</p>
       <div>
         <h2>You're being asked for a memory-safety plan</h2>
         <p>CISA and the FBI's secure-by-design guidance asks software makers with code in C and C++ to publish a memory-safety roadmap. The EU Cyber Resilience Act's security requirements apply in full from December 2027. A rerunnable artifact is something you can hand over: here is the C we moved, here is the Rust, rerun the comparison yourself.</p>
@@ -515,7 +511,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <section id="bundle">
     <div class="section-head">
-      <p class="label">What you receive</p>
       <div>
         <h2>One bundle you check on your own machine</h2>
         <p>Not a report to trust. A folder you rerun. The checker runs the bundle's code in a locked-down box with no network and no view of your files, and we've attacked that box ourselves in a dedicated red-team round.</p>
@@ -544,7 +539,6 @@ verimun-cjson/
 
   <section id="limits">
     <div class="section-head">
-      <p class="label">What it doesn't claim</p>
       <div>
         <h2>Testing, stated plainly</h2>
         <p>Security teams have seen enough "AI-verified" badges. Here is exactly where our evidence stops.</p>
@@ -572,7 +566,6 @@ verimun-cjson/
 
   <section id="different" class="short">
     <div class="section-head">
-      <p class="label">How we're different</p>
       <div>
         <h2>Where we differ, on purpose</h2>
         <p>Most C-to-Rust services translate with their own pipeline and then show you their own proof. Ours doesn't care who translated: the checker judges only the Rust that comes out, against your C, on your machine.</p>
@@ -582,7 +575,6 @@ verimun-cjson/
 
   <section id="pilot">
     <div class="section-head">
-      <p class="label">How a pilot works</p>
       <div>
         <h2>A small, fixed scope, and you keep everything</h2>
         <p>No open-ended engagement. We agree on the scope up front, and you decide what happens next after you've rerun the evidence yourself.</p>
@@ -603,7 +595,6 @@ verimun-cjson/
 
   <section id="faq">
     <div class="section-head">
-      <p class="label">Questions</p>
       <div>
         <h2>What security teams ask first</h2>
       </div>
@@ -659,8 +650,7 @@ verimun-cjson/
   <section id="partners">
     <div class="partner">
       <div>
-        <p class="label">Design partners</p>
-        <h2 style="margin-top:12px">We're looking for a few teams to work with first</h2>
+        <h2>We're looking for a few teams to work with first</h2>
         <p>Verimun is in a private pilot. The first three teams get a free pilot: we check your own Rust port against your C with our checker, or we translate up to three functions of your C library (a parser, a codec or a protocol handler), and you keep the evidence. In return, we ask to name you as a reference, for a feedback call at the end, and to agree a price for any follow-on work before we start.</p>
         <p>Tell us a little about your library. What happens next: we reply within two business days to set up a scoping call, and we sign an NDA before you send any code. <a href="/privacy">How we handle what you send.</a></p>
       </div>
@@ -683,8 +673,8 @@ verimun-cjson/
 </main>
 
   <footer>
-    <span>Verimun · C to Rust, safe and tested</span>
-    <span><a href="/about">About Verimun</a> · <a href="/#partners">Contact us</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/Rusty0124/verimun-showcase">GitHub</a></span>
+    <span>Verimun: C to Rust, safe and tested</span>
+    <nav aria-label="Footer" class="foot-links"><a href="/about">About Verimun</a><a href="/#partners">Contact us</a><a href="/privacy">Privacy</a><a href="https://github.com/Rusty0124/verimun-showcase">GitHub</a></nav>
     <span>cJSON excerpt © Dave Gamble and cJSON contributors, MIT licence</span>
     <span class="mono">verimun.com</span>
   </footer>
