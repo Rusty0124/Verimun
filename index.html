@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "We already compare our port with the original. Why use Verimun?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so the inputs can't have been tuned in advance. Mutation testing shows the tests would catch a wrong port, and every miss is listed. Then you rerun the whole thing in a sandbox on your own machine."
+     "text": "Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so we can't have picked a convenient one, and the input generators are there for you to read. Mutation testing shows how often the tests catch a wrong port, and lists every miss. Then you rerun the whole thing in a sandbox on your own machine."
     }
    },
    {
@@ -322,7 +322,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "What does our machine need to rerun the check?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "A Linux x86-64 machine with a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. With Docker you can use the bundle's container instead. The bundle builds offline and doesn't need our servers or an account."
+     "text": "A Linux x86-64 machine with Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. You don't need Docker, and you don't need to run any container we supply: the showcase on GitHub runs the whole check with just those tools. The bundle builds offline and doesn't need our servers or an account."
     }
    },
    {
@@ -330,7 +330,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "Is this a formal proof?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "No. It's testing on a very large number of generated inputs, plus mutation testing to show the tests have teeth. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself."
+     "text": "No. It's testing on a very large number of generated inputs, plus mutation testing that measures how often the tests catch a broken port. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself."
     }
    }
   ]
@@ -362,7 +362,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
   <div class="hero">
     <div>
       <h1>Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
-      <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine.</p>
+      <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine. A pilot starts small: up to three functions, agreed on a scoping call.</p>
       <div class="hero-cta">
         <a class="btn solid" href="#partners">Tell us about your library</a>
         <a class="btn ghost" href="#proof">See a check run</a>
@@ -371,8 +371,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     </div>
 
     <figure class="flow" style="margin:0">
-      <img src="flow.svg" width="520" height="250" alt="Diagram: your C goes to a sealed translator (any AI agent, no network, no view of the tests), which writes safe Rust. A separate checker runs your C and the Rust on the same inputs and prints a RESULT line, which you reproduce with verify.sh on your own machine." style="display:block;width:100%;height:auto">
-      <figcaption><b>Your C</b> → a <b>sealed translator</b> (any AI agent, no network, no view of the tests) → <b>safe Rust</b> → the <b>checker</b> runs both on the same inputs → a <b>RESULT</b> line you reproduce with <span class="mono">verify.sh</span> on <b>your machine</b>, with a seed you pick.</figcaption>
+      <img src="flow.svg" width="520" height="250" alt="Diagram: your C goes to a sealed translator (any AI agent, no network except the relay for its model calls, no view of the tests), which writes safe Rust. A separate checker runs your C and the Rust on the same inputs and prints a RESULT line, which you reproduce on your own machine with verimun-check, our open-source checker." style="display:block;width:100%;height:auto">
+      <figcaption><b>Your C</b> → a <b>sealed translator</b> (any AI agent, no network except the relay for its model calls, no view of the tests) → <b>safe Rust</b> → the <b>checker</b> runs both on the same inputs → a <b>RESULT</b> line you reproduce on <b>your machine</b> with <span class="mono">verimun-check</span>, our open-source checker, on a seed you pick.</figcaption>
     </figure>
   </div>
 
@@ -453,7 +453,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <div class="run-meta">
         <span><b>165</b> checks passed</span>
         <span><b>0</b> failed</span>
-        <span>Every line recomputes a claim instead of trusting it. Excerpt from a run of the bundle's own verifier, verify.sh, 2026-12-11.</span>
+        <span>Every line recomputes a claim instead of trusting it. Excerpt from a run of verify.sh, the bundle's own self-check, 2026-12-11. We wrote it, so don't rely on it alone: see verimun-check below.</span>
       </div>
     </div>
 
@@ -472,7 +472,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       </div>
     </div>
     <div class="rerun-own">
-      <p><b>Run the check yourself.</b> The transcripts above come from the verifier inside a bundle. verimun-check is a separate checker the buyer runs, without trusting the bundle's scripts. It's open source, with a cJSON sample of 23 functions: <a href="https://github.com/Rusty0124/verimun-showcase">verimun-showcase on GitHub</a>. One command, about 30 minutes on a desktop, no network. cJSON is the first sample bundle, and more are coming.</p>
+      <p><b>Run the check yourself.</b> The transcripts above come from verify.sh, the self-check we ship inside each bundle. The check to rely on is verimun-check: a separate, open-source checker you run yourself. It reads only the bundle's Rust source and its API description, and never runs the bundle's scripts, so you don't have to trust ours. Its sample is a wider cJSON translation, 23 functions instead of the 6 in the transcripts above: <a href="https://github.com/Rusty0124/verimun-showcase">verimun-showcase on GitHub</a>. One command, about 30 minutes on a desktop, no network. cJSON is the first sample bundle, and more are coming.</p>
     </div>
   </section>
 
@@ -486,16 +486,16 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div class="grid3">
       <div>
         <h3>Differential testing</h3>
-        <p>The Rust and your original C run on the same generated inputs, in separate processes, and every output byte is compared. You pick the random seed, so we can't have tuned the inputs in advance.</p>
+        <p>The Rust and your original C run on the same generated inputs, in separate processes, and every output byte is compared. You pick the random seed, so we can't have picked a convenient one, and the input generators themselves are in the bundle for you to read.</p>
       </div>
       <div>
         <h3>Mutation testing</h3>
-        <p>We deliberately break the Rust in many small ways and confirm the tests catch the breakage. A test suite that passes broken code is reported as weak, by name.</p>
+        <p>We deliberately break the Rust in many small ways and measure how often the tests catch the breakage. A test suite that passes broken code is reported as weak, by name.</p>
         <p>On our cJSON bundle, cargo-mutants made 385 deliberate breaks that compiled. The tests caught 330 and missed 47, and 8 more timed out: 85.7%, counting every timeout as a miss. The bundle still claims only "differentially tested".</p>
       </div>
       <div>
         <h3>A sealed, swappable translator</h3>
-        <p>The translating agent is a plug-in. Whichever one you use works in a sandbox with no network, no shell and no copy of the tests, and its API key stays outside: the host relays its model calls. It can't see how it will be graded.</p>
+        <p>The translating agent is a plug-in. Whichever one you use works in a sandbox with no shell, no copy of the tests and no network except one relay: the host passes its model calls on and adds the API key, which the agent never holds. It can't see how it will be graded.</p>
       </div>
     </div>
   </section>
@@ -513,7 +513,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div class="section-head">
       <div>
         <h2>One bundle you check on your own machine</h2>
-        <p>Not a report to trust. A folder you rerun. The checker runs the bundle's code in a locked-down box with no network and no view of your files, and we've attacked that box ourselves in a dedicated red-team round.</p>
+        <p>Not a report to trust. A folder you rerun. The checker builds and runs the bundle's code in a locked-down box with no network. The box sees only the system's own folders, the Rust toolchain and the C you point it at, all read-only, plus a work folder of its own. None of your environment gets in. We've attacked it ourselves in several red-team rounds.</p>
       </div>
     </div>
     <div class="bundle">
@@ -523,9 +523,9 @@ verimun-cjson/
   <span class="c">c/</span>           <span class="d">your original source</span>
   <span class="c">harness/</span>     <span class="d">the comparison tests</span>
   MANIFEST     <span class="d">sha256 of every file</span>
-  verify.sh
+  verify.sh    <span class="d">the bundle's own self-check</span>
 
-<span class="d">$</span> ./verify.sh quick --seed 81514
+<span class="d">$</span> ./verify.sh quick --c ./your-c --seed 81514
 <span class="p">RESULT: PASS</span> — claims reproduce
   <span class="d">differentially tested (all 6 functions)</span></div>
       <ul>
@@ -533,6 +533,7 @@ verimun-cjson/
         <li><b>Your C</b><span>Pinned by hash, so you know exactly which version the Rust was compared against.</span></li>
         <li><b>The tests</b><span>The input generators and the stored results, plus the mutation report in full mode, all readable.</span></li>
         <li><b>The verdict</b><span>A RESULT line that says what was compared, on how many cases, and what was left out.</span></li>
+        <li><b>Your check</b><span>Run verimun-check on the bundle with your own copy of the C, not the one we ship.</span></li>
       </ul>
     </div>
   </section>
@@ -583,11 +584,13 @@ verimun-cjson/
     <ol class="steps">
       <li><h3>Scoping call</h3><p>We look at the library together, name the functions in scope, and tell you plainly if it isn't a good fit yet.</p></li>
       <li><h3>Translation</h3><p>The translator works in its sealed sandbox. Every attempt, pass or fail, is logged in the evidence.</p></li>
-      <li><h3>Your rerun</h3><p>You run the checker on your own machine with a seed you choose. If it says FAIL, the bundle says FAIL.</p></li>
+      <li><h3>Your rerun</h3><p>You run verimun-check on your own machine, against your own copy of the C, with a seed you choose. If it says FAIL, the bundle says FAIL.</p></li>
       <li><h3>Your call</h3><p>Keep the Rust and the evidence either way. Ship it, extend it, or tell us what to fix.</p></li>
     </ol>
     <div class="terms">
-      <span><b>Pay once</b>, own the result</span>
+      <span><b>Free</b> pilot for the first three teams</span>
+      <span>Later work <b>priced up front</b>, before we start</span>
+      <span>You <b>own</b> the Rust and the evidence</span>
       <span><b>Optional</b> maintenance and updates</span>
       <span><b>NDA</b> before any code changes hands</span>
     </div>
@@ -602,7 +605,7 @@ verimun-cjson/
     <div class="faq">
       <details>
         <summary>We already compare our port with the original. Why use Verimun?</summary>
-        <p>Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so the inputs can't have been tuned in advance. Mutation testing shows the tests would catch a wrong port, and every miss is listed. Then you rerun the whole thing in a sandbox on your own machine.</p>
+        <p>Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so we can't have picked a convenient one, and the input generators are there for you to read. Mutation testing shows how often the tests catch a wrong port, and lists every miss. Then you rerun the whole thing in a sandbox on your own machine.</p>
       </details>
       <details>
         <summary>Can we use our own AI model or agent?</summary>
@@ -638,11 +641,11 @@ verimun-cjson/
       </details>
       <details>
         <summary>What does our machine need to rerun the check?</summary>
-        <p>A Linux x86-64 machine with a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. With Docker you can use the bundle's container instead. The bundle builds offline and doesn't need our servers or an account.</p>
+        <p>A Linux x86-64 machine with Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. You don't need Docker, and you don't need to run any container we supply: the showcase on GitHub runs the whole check with just those tools. The bundle builds offline and doesn't need our servers or an account.</p>
       </details>
       <details>
         <summary>Is this a formal proof?</summary>
-        <p>No. It's testing on a very large number of generated inputs, plus mutation testing to show the tests have teeth. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself.</p>
+        <p>No. It's testing on a very large number of generated inputs, plus mutation testing that measures how often the tests catch a broken port. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself.</p>
       </details>
     </div>
   </section>
@@ -651,7 +654,7 @@ verimun-cjson/
     <div class="partner">
       <div>
         <h2>We're looking for a few teams to work with first</h2>
-        <p>Verimun is in a private pilot. The first three teams get a free pilot: we check your own Rust port against your C with our checker, or we translate up to three functions of your C library (a parser, a codec or a protocol handler), and you keep the evidence. In return, we ask to name you as a reference, for a feedback call at the end, and to agree a price for any follow-on work before we start.</p>
+        <p>Verimun is in a private pilot. The first three teams get a free pilot: we check your own Rust port against your C with our checker, or we translate up to three functions of your C library (a parser, a codec or a protocol handler), and you keep the evidence. In return, we ask for a feedback call at the end, and to agree a price for any follow-on work before we start. Naming you as a reference would help us, but it's optional: we know many security teams can't be named.</p>
         <p>Tell us a little about your library. What happens next: we reply within two business days to set up a scoping call, and we sign an NDA before you send any code. <a href="/privacy">How we handle what you send.</a></p>
       </div>
       <form class="contact" id="contact" action="https://formspree.io/f/xdaozled" method="POST" novalidate>
