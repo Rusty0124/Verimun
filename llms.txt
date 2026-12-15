@@ -12,12 +12,12 @@
 - c/: your original source, pinned by sha256.
 - harness/: the comparison tests, input generators and the mutation report.
 - MANIFEST (sha256 of every file) and verify.sh, the bundle's own self-check, which recomputes every claim and prints a RESULT line.
-- The check to rely on is verimun-check, a separate open-source checker the buyer runs against their own copy of the C. It reads only the bundle's Rust source and API description and never runs the bundle's scripts: https://github.com/Rusty0124/verimun-showcase
+- The check to rely on is verimun-check, a separate open-source checker the buyer runs against their own copy of the C. It reads only the bundle's Rust source and API description and never runs the bundle's scripts: https://github.com/Rusty0124/verimun-showcase. It covers cJSON 1.7.19 only today; another library needs its own driver, generator and comparison rule. It does not build or run the C interface layer (the shim), which uses unsafe Rust.
 - To rerun: Linux x86-64, Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap). No Docker or vendor-supplied container is needed.
 
 ## How it's checked
-- Differential testing: the Rust and your C run on the same generated inputs in separate processes, and every output byte is compared. You pick the seed, and the input generators are readable in the bundle.
-- Mutation testing: the Rust is broken on purpose in many small ways; the report says how often the tests caught a break and lists every miss.
+- Differential testing: the Rust and your C run on the same generated inputs in separate processes, and every output byte is compared. Seeds are drawn at random on the buyer's machine, or chosen by the buyer. We wrote the input generators, so this is not an independent audit; they are public in verimun-check.
+- Mutation testing (verify.sh's full mode): the Rust is broken on purpose in many small ways; the report says how often the tests caught a break and lists every miss.
 
 ## Limits (what a PASS does not mean)
 - It is testing, not a formal proof. Inputs the generators never produce are not covered.

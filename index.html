@@ -239,7 +239,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
    "name": "Verimun"
   },
   "serviceType": "C-to-Rust translation with rerunnable evidence",
-  "description": "A free pilot for the first three teams: we check your own Rust port against your C, or translate up to three functions of your C library into safe Rust (no unsafe code in the core, no dependencies), with evidence your security team reruns on its own machine. Full libraries are fixed scope, paid once. NDA before any code changes hands."
+  "description": "A free pilot for the first three teams: we check your own Rust port against your C, or translate up to three functions of your C library into safe Rust (no unsafe code in the core, no dependencies), with evidence your security team reruns on its own machine. Larger work is fixed scope, priced up front. NDA before any code changes hands."
  },
  {
   "@context": "https://schema.org",
@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "We already compare our port with the original. Why use Verimun?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so we can't have picked a convenient one, and the input generators are there for you to read. Mutation testing shows how often the tests catch a wrong port, and lists every miss. Then you rerun the whole thing in a sandbox on your own machine."
+     "text": "Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. The seeds are drawn at random on your machine, or you choose them, so we can't have picked convenient ones. We wrote the input generators, so this isn't an independent audit, but they're public for you to read. Mutation testing shows how often the tests catch a wrong port, and lists every miss. Then you rerun the whole thing in a sandbox on your own machine."
     }
    },
    {
@@ -258,7 +258,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "Can we use our own AI model or agent?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Yes. Verimun is agent-agnostic. The translator is a plug-in command, so it can be a commercial model, an open-source translator, or one you host in-house. The evidence is the same either way, because the checker judges only the Rust that comes out, never the agent that wrote it. So far our runs have used Claude; other agents plug into the same slot and get the same checks."
+     "text": "Yes, that's the design, though so far only Claude has been run. The translator is a plug-in command, so it can be a commercial model, an open-source translator, or one you host in-house. The evidence is the same either way, because the checker judges only the Rust that comes out, never the agent that wrote it. Other agents plug into the same slot and get the same checks."
     }
    },
    {
@@ -362,17 +362,17 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
   <div class="hero">
     <div>
       <h1>Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
-      <p class="lede">An AI agent translates the library in a sealed sandbox. Any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine. A pilot starts small: up to three functions, agreed on a scoping call.</p>
+      <p class="lede">An AI agent translates the library in a sealed sandbox. It's built so any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine. A pilot starts small: up to three functions, agreed on a scoping call.</p>
       <div class="hero-cta">
         <a class="btn solid" href="#partners">Tell us about your library</a>
         <a class="btn ghost" href="#proof">See a check run</a>
       </div>
-      <p class="fact"><b>Any</b> translation agent can plug in, <b>#![forbid(unsafe_code)]</b> in the core, <b>zero</b> dependencies, and checked against your C on a seed <b>you</b> pick.</p>
+      <p class="fact">Built for <b>any</b> translation agent, <b>#![forbid(unsafe_code)]</b> in the core, <b>zero</b> dependencies, and checked against your C on seeds drawn on <b>your</b> machine.</p>
     </div>
 
     <figure class="flow" style="margin:0">
       <img src="flow.svg" width="520" height="250" alt="Diagram: your C goes to a sealed translator (any AI agent, no network except the relay for its model calls, no view of the tests), which writes safe Rust. A separate checker runs your C and the Rust on the same inputs and prints a RESULT line, which you reproduce on your own machine with verimun-check, our open-source checker." style="display:block;width:100%;height:auto">
-      <figcaption><b>Your C</b> → a <b>sealed translator</b> (any AI agent, no network except the relay for its model calls, no view of the tests) → <b>safe Rust</b> → the <b>checker</b> runs both on the same inputs → a <b>RESULT</b> line you reproduce on <b>your machine</b> with <span class="mono">verimun-check</span>, our open-source checker, on a seed you pick.</figcaption>
+      <figcaption><b>Your C</b> → a <b>sealed translator</b> (any AI agent, no network except the relay for its model calls, no view of the tests) → <b>safe Rust</b> → the <b>checker</b> runs both on the same inputs → a <b>RESULT</b> line you reproduce on <b>your machine</b> with <span class="mono">verimun-check</span>, our open-source checker, on fresh random seeds.</figcaption>
     </figure>
   </div>
 
@@ -472,21 +472,21 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       </div>
     </div>
     <div class="rerun-own">
-      <p><b>Run the check yourself.</b> The transcripts above come from verify.sh, the self-check we ship inside each bundle. The check to rely on is verimun-check: a separate, open-source checker you run yourself. It reads only the bundle's Rust source and its API description, and never runs the bundle's scripts, so you don't have to trust ours. Its sample is a wider cJSON translation, 23 functions instead of the 6 in the transcripts above: <a href="https://github.com/Rusty0124/verimun-showcase">verimun-showcase on GitHub</a>. One command, about 30 minutes on a desktop, no network. cJSON is the first sample bundle, and more are coming.</p>
+      <p><b>Run the check yourself.</b> The transcripts above come from verify.sh, the self-check we ship inside each bundle. The check to rely on is verimun-check: a separate, open-source checker you run yourself. It reads only the bundle's Rust source and its API description, and never runs the bundle's scripts, so you don't have to trust ours. Today it covers cJSON 1.7.19 only. For your library, we'd write its driver, input generator and comparison rule, and you can read all three before you rely on them. Its sample is a wider cJSON translation, 23 functions instead of the 6 in the transcripts above: <a href="https://github.com/Rusty0124/verimun-showcase">verimun-showcase on GitHub</a>. One command, no network, about 30 minutes on an idle 12-CPU desktop. Smaller or busy machines take longer, and the sample allows 120 minutes: going over counts as a FAIL. cJSON is the first sample bundle, and more are coming.</p>
     </div>
   </section>
 
   <section id="how">
     <div class="section-head">
       <div>
-        <h2>Three kinds of evidence, all rerunnable</h2>
-        <p>Every claim in a bundle comes from a test you can run again. If a test fails, the bundle says FAIL. We don't round it up.</p>
+        <h2>Three kinds of evidence</h2>
+        <p>Every claim in a bundle comes from a test you can run again. verimun-check reruns the differential testing; mutation testing runs in verify.sh's full mode. If a test fails, the bundle says FAIL. We don't round it up.</p>
       </div>
     </div>
     <div class="grid3">
       <div>
         <h3>Differential testing</h3>
-        <p>The Rust and your original C run on the same generated inputs, in separate processes, and every output byte is compared. You pick the random seed, so we can't have picked a convenient one, and the input generators themselves are in the bundle for you to read.</p>
+        <p>The Rust and your original C run on the same generated inputs, in separate processes, and every output byte is compared. The seeds are drawn at random on your machine when you run the check, or you choose your own, so we can't have picked convenient ones. We did write the input generators, so this isn't an independent audit, but they're public in verimun-check for you to read.</p>
       </div>
       <div>
         <h3>Mutation testing</h3>
@@ -513,7 +513,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div class="section-head">
       <div>
         <h2>One bundle you check on your own machine</h2>
-        <p>Not a report to trust. A folder you rerun. The checker builds and runs the bundle's code in a locked-down box with no network. The box sees only the system's own folders, the Rust toolchain and the C you point it at, all read-only, plus a work folder of its own. None of your environment gets in. We've attacked it ourselves in several red-team rounds.</p>
+        <p>Not a report to trust. A folder you rerun. The checker builds and runs the bundle's code in a locked-down box with no network. The box sees only the system's own folders, the Rust toolchain and the C you point it at, all read-only, plus a work folder of its own. None of your environment gets in.</p>
       </div>
     </div>
     <div class="bundle">
@@ -529,11 +529,11 @@ verimun-cjson/
 <span class="p">RESULT: PASS</span> — claims reproduce
   <span class="d">differentially tested (all 6 functions)</span></div>
       <ul>
-        <li><b>The Rust</b><span>Safe Rust only, with unsafe code forbidden in the core and no outside dependencies. Unsafe code appears only in the thin C interface layer, and every block explains why it is sound.</span></li>
+        <li><b>The Rust</b><span>Safe Rust only, with unsafe code forbidden in the core and no outside dependencies. Unsafe code appears only in the C interface layer (the shim), and every block explains why it is sound. verimun-check doesn't build or run the shim.</span></li>
         <li><b>Your C</b><span>Pinned by hash, so you know exactly which version the Rust was compared against.</span></li>
         <li><b>The tests</b><span>The input generators and the stored results, plus the mutation report in full mode, all readable.</span></li>
         <li><b>The verdict</b><span>A RESULT line that says what was compared, on how many cases, and what was left out.</span></li>
-        <li><b>Your check</b><span>Run verimun-check on the bundle with your own copy of the C, not the one we ship.</span></li>
+        <li><b>Your check</b><span>Run verimun-check on the bundle with your own copy of the C, not the one we ship. It covers cJSON 1.7.19 today; for another library, it needs a new driver, generator and rule, which you can read first.</span></li>
       </ul>
     </div>
   </section>
@@ -550,8 +550,8 @@ verimun-cjson/
         <h3>What a PASS means</h3>
         <ul>
           <li>On every generated case, the Rust and your C gave the same output.</li>
-          <li>In full mode, the tests are also checked against deliberate breakage, and every miss is listed.</li>
-          <li>You reproduced it yourself, with a seed you chose.</li>
+          <li>In verify.sh's full mode, the tests are also checked against deliberate breakage, and every miss is listed.</li>
+          <li>You reproduced it yourself, on seeds drawn on your machine or chosen by you.</li>
         </ul>
       </div>
       <div>
@@ -559,6 +559,7 @@ verimun-cjson/
         <ul>
           <li>It is not a proof. Inputs our generators never produce are not covered.</li>
           <li>Where your C has undefined behavior, the Rust picks one defined answer, and we document which.</li>
+          <li>The C interface layer (the shim), which has to use unsafe Rust, isn't built or run by verimun-check.</li>
           <li>So far the translator has been Claude. The checker judges only the output, so other models can plug in, but none has been tested yet.</li>
         </ul>
       </div>
@@ -569,7 +570,7 @@ verimun-cjson/
     <div class="section-head">
       <div>
         <h2>Where we differ, on purpose</h2>
-        <p>Most C-to-Rust services translate with their own pipeline and then show you their own proof. Ours doesn't care who translated: the checker judges only the Rust that comes out, against your C, on your machine.</p>
+        <p>Most C-to-Rust services translate with their own pipeline and then show you their own report. Ours doesn't care who translated: the checker judges only the Rust that comes out, against your C, on your machine.</p>
       </div>
     </div>
   </section>
@@ -584,7 +585,7 @@ verimun-cjson/
     <ol class="steps">
       <li><h3>Scoping call</h3><p>We look at the library together, name the functions in scope, and tell you plainly if it isn't a good fit yet.</p></li>
       <li><h3>Translation</h3><p>The translator works in its sealed sandbox. Every attempt, pass or fail, is logged in the evidence.</p></li>
-      <li><h3>Your rerun</h3><p>You run verimun-check on your own machine, against your own copy of the C, with a seed you choose. If it says FAIL, the bundle says FAIL.</p></li>
+      <li><h3>Your rerun</h3><p>You run verimun-check on your own machine, against your own copy of the C, with fresh random seeds or ones you choose. If it says FAIL, the bundle says FAIL.</p></li>
       <li><h3>Your call</h3><p>Keep the Rust and the evidence either way. Ship it, extend it, or tell us what to fix.</p></li>
     </ol>
     <div class="terms">
@@ -605,11 +606,11 @@ verimun-cjson/
     <div class="faq">
       <details>
         <summary>We already compare our port with the original. Why use Verimun?</summary>
-        <p>Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. You pick the random seed, so we can't have picked a convenient one, and the input generators are there for you to read. Mutation testing shows how often the tests catch a wrong port, and lists every miss. Then you rerun the whole thing in a sandbox on your own machine.</p>
+        <p>Keep doing it: free tools now make that easy. A check you run on your own port convinces you. Verimun is built for the people who didn't write the port: your security team, a customer, an auditor. The translator works sealed off and never sees the tests. The seeds are drawn at random on your machine, or you choose them, so we can't have picked convenient ones. We wrote the input generators, so this isn't an independent audit, but they're public for you to read. Mutation testing shows how often the tests catch a wrong port, and lists every miss. Then you rerun the whole thing in a sandbox on your own machine.</p>
       </details>
       <details>
         <summary>Can we use our own AI model or agent?</summary>
-        <p>Yes. Verimun is agent-agnostic. The translator is a plug-in command, so it can be a commercial model, an open-source translator, or one you host in-house. The evidence is the same either way, because the checker judges only the Rust that comes out, never the agent that wrote it. So far our runs have used Claude; other agents plug into the same slot and get the same checks.</p>
+        <p>Yes, that's the design, though so far only Claude has been run. The translator is a plug-in command, so it can be a commercial model, an open-source translator, or one you host in-house. The evidence is the same either way, because the checker judges only the Rust that comes out, never the agent that wrote it. Other agents plug into the same slot and get the same checks.</p>
       </details>
       <details>
         <summary>Where does our code go?</summary>
