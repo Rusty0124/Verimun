@@ -17,7 +17,7 @@
 
 ## How it's checked
 - Differential testing: the Rust and your C run on the same generated inputs in separate processes, and every output byte is compared. Seeds are drawn at random on the buyer's machine, or chosen by the buyer. We wrote the input generators, so this is not an independent audit; they are public in verimun-check.
-- Mutation testing (verify.sh's full mode): the Rust is broken on purpose in many small ways; the report says how often the tests caught a break and lists every miss.
+- Mutation testing (verify.sh's full mode, and verimun-check's mutants.sh): the Rust is broken on purpose in many small ways; the report says how often the tests caught a break and lists every miss. On all 422 cargo-mutants mutants of the public cJSON sample, verimun-check caught 359 of the 396 that compile by a behaviour difference (90.7%, short demo settings): https://github.com/Rusty0124/verimun-showcase/blob/main/mutants/results/RESULTS.md
 
 ## Limits (what a PASS does not mean)
 - It is testing, not a formal proof. Inputs the generators never produce are not covered.

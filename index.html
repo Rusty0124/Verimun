@@ -322,7 +322,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "What does our machine need to rerun the check?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "A Linux x86-64 machine with Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. You don't need Docker, and you don't need to run any container we supply: the showcase on GitHub runs the whole check with just those tools. The bundle builds offline and doesn't need our servers or an account."
+     "text": "A Linux x86-64 machine with Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. You don't need Docker, and you don't need to run any container we supply: the showcase on GitHub runs the whole check with just those tools. In our own measurement, the showcase's sample check peaked at about 10 GB of memory and 8 GB of temporary files, and took 36 minutes on 4 CPU threads (32 on 12), so a 16 GB machine is enough with temporary files on disk. The bundle builds offline and doesn't need our servers or an account."
     }
    },
    {
@@ -480,7 +480,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     <div class="section-head">
       <div>
         <h2>Three kinds of evidence</h2>
-        <p>Every claim in a bundle comes from a test you can run again. verimun-check reruns the differential testing; mutation testing runs in verify.sh's full mode. If a test fails, the bundle says FAIL. We don't round it up.</p>
+        <p>Every claim in a bundle comes from a test you can run again. verimun-check reruns the differential testing, and its mutants.sh reruns the mutation testing too. If a test fails, the bundle says FAIL. We don't round it up.</p>
       </div>
     </div>
     <div class="grid3">
@@ -492,6 +492,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
         <h3>Mutation testing</h3>
         <p>We deliberately break the Rust in many small ways and measure how often the tests catch the breakage. A test suite that passes broken code is reported as weak, by name.</p>
         <p>On our cJSON bundle, cargo-mutants made 385 deliberate breaks that compiled. The tests caught 330 and missed 47, and 8 more timed out: 85.7%, counting every timeout as a miss. The bundle still claims only "differentially tested".</p>
+        <p>We also turned this on our own checker. On all 422 cargo-mutants mutants of the public cJSON sample, verimun-check caught 359 of the 396 that compile by a real behaviour difference (90.7%, at short demo settings). Every one it missed is listed with the reason, and the 8 runs a known checker bug stopped count against the score: <a href="https://github.com/Rusty0124/verimun-showcase/blob/main/mutants/results/RESULTS.md">the full results</a>.</p>
       </div>
       <div>
         <h3>A sealed, swappable translator</h3>
@@ -642,7 +643,7 @@ verimun-cjson/
       </details>
       <details>
         <summary>What does our machine need to rerun the check?</summary>
-        <p>A Linux x86-64 machine with Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. You don't need Docker, and you don't need to run any container we supply: the showcase on GitHub runs the whole check with just those tools. The bundle builds offline and doesn't need our servers or an account.</p>
+        <p>A Linux x86-64 machine with Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. You don't need Docker, and you don't need to run any container we supply: the showcase on GitHub runs the whole check with just those tools. In our own measurement, the showcase's sample check peaked at about 10 GB of memory and 8 GB of temporary files, and took 36 minutes on 4 CPU threads (32 on 12), so a 16 GB machine is enough with temporary files on disk. The bundle builds offline and doesn't need our servers or an account.</p>
       </details>
       <details>
         <summary>Is this a formal proof?</summary>
