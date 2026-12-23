@@ -21,7 +21,7 @@
 
 ## Limits (what a PASS does not mean)
 - It is testing, not a formal proof. Inputs the generators never produce are not covered.
-- Where the C has undefined behavior, the Rust picks one defined answer, and the bundle documents which.
+- Where the C has undefined behavior, the tests do not check the Rust's answer. Those inputs are either never generated or not compared, and each is listed.
 
 ## Links
 - Home: https://verimun.com/
