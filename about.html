@@ -40,13 +40,19 @@ p,ul{margin:14px 0 0;color:var(--muted)}
 ul{padding-left:1.1em;display:grid;gap:8px}
 .label{font:500 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:56px}
 .mono{font-family:var(--mono)}
+.founder{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:start;margin-top:18px}
+.founder img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+.founder p:first-child{margin-top:0}
+@media (max-width:520px){.founder{grid-template-columns:1fr}.founder img{width:120px;height:120px}}
+.note{border-left:2px solid var(--rule);padding-left:12px;font-size:.95rem}
 footer{margin-top:64px;border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 footer a{color:var(--muted)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AboutPage","name":"About Verimun","url":"https://verimun.com/about",
- "about":{"@type":"Organization","name":"Verimun","url":"https://verimun.com/","logo":"https://verimun.com/logo.png"}}
+ "about":{"@type":"Organization","name":"Verimun","url":"https://verimun.com/","logo":"https://verimun.com/logo.png",
+  "founder":{"@type":"Person","name":"Lance Shaffer","sameAs":["https://www.linkedin.com/in/lance-shaffer-a772201bb/"]}}}
 </script>
 </head>
 <body>
@@ -65,6 +71,21 @@ footer a{color:var(--muted)}
 
     <h2>Who builds it</h2>
     <p>Verimun LLC is a Pennsylvania company, founded and run by Lance Shaffer. He signs the NDA and the pilot terms and is responsible for delivery and support. Verimun is in a private pilot. The translating agent so far has been Claude; the checker judges only the Rust that comes out, so other agents can plug in, but none has been tested yet.</p>
+
+    <h2>About the founder</h2>
+    <div class="founder">
+      <img src="/lance-shaffer.jpg" alt="Lance Shaffer" width="140" height="140">
+      <div>
+        <p>Lance Shaffer started Verimun and does the work himself, from State College, Pennsylvania. He's a full-stack engineer. Since June 2025 he has worked part-time at SkillyTal, where he built an AI evaluation pipeline that uses speech-to-text and large language models to produce structured candidate assessment reports. Before that, from 2023 to 2025, he freelanced as a game developer, building gameplay systems in Unreal Engine with C++, C# and Blueprints.</p>
+        <p><a href="https://www.linkedin.com/in/lance-shaffer-a772201bb/">Lance on LinkedIn</a></p>
+      </div>
+    </div>
+
+    <h2>The research behind it</h2>
+    <p>Verimun's checker grew out of Lance's paper, <i>Who Tests the Tester? Measuring Differential Testing of an LLM-Assisted C-to-Rust Translation</i>. It was accepted at <a href="https://conf.researchr.org/home/recode27#event-overview">ReCode 2027</a>, a workshop at ICSE 2027, the International Conference on Software Engineering, held in Dublin on April 27, 2027.</p>
+    <p>The paper asks a plain question: when a test runs the C and the Rust side by side and finds no differences, how much is that worth? Lance planted 2,725 small bugs in an AI-translated image decoder and measured how many the test caught. He also found runs where the test reported a near-perfect score while comparing nothing at all. That's why Verimun's checker tests itself. Its input seeds are drawn at run time, it reports which parts of the Rust it actually reached, and in the stb_image run it had to catch a bug planted in secret.</p>
+    <p>The paper's code and evidence are public: <a href="https://github.com/Rusty0124/who-tests-the-tester">github.com/Rusty0124/who-tests-the-tester</a>.</p>
+    <p class="note">The paper lists Lance as an unaffiliated, independent researcher. He wrote and submitted it in fall 2026, before Verimun was a company.</p>
 
     <h2>What we've worked on</h2>
     <ul>
