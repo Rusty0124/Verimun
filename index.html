@@ -427,7 +427,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       </div>
     </div>
     <div class="note">
-      <p>The C comment admits the counter can overflow. The Rust keeps that exact behavior with <span class="mono">wrapping_add</span>, because the job is to match your C, quirks included. Where the C has undefined behavior, we pick one defined answer and write down which.</p>
+      <p>The C comment admits the counter can overflow. The Rust keeps that exact behavior with <span class="mono">wrapping_add</span>, because the job is to match your C, quirks included. Where the C has undefined behavior, there is no right answer to match, so we don't grade one. Those inputs are left out of the tests or not compared, and we list them.</p>
     </div>
 
     <div class="run">
@@ -559,7 +559,7 @@ verimun-cjson/
         <h3>What it doesn't mean</h3>
         <ul>
           <li>It is not a proof. Inputs our generators never produce are not covered.</li>
-          <li>Where your C has undefined behavior, the Rust picks one defined answer, and we document which.</li>
+          <li>Where your C has undefined behavior, the tests don't check the Rust's answer. Those inputs are either never generated, or (one cJSON field) not compared, and each is listed. The rest of every case is still compared.</li>
           <li>The C interface layer (the shim), which has to use unsafe Rust, isn't built or run by verimun-check.</li>
           <li>So far the translator has been Claude. The checker judges only the output, so other models can plug in, but none has been tested yet.</li>
         </ul>
