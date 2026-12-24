@@ -32,6 +32,7 @@ a{color:var(--copper)}
 header.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;border-bottom:1px solid var(--rule)}
 .mark{display:flex;align-items:center;gap:10px;font:700 1.35rem/1 var(--display);letter-spacing:.02em;color:var(--ink);text-decoration:none}
 .mark svg{width:26px;height:26px}
+.top nav{display:flex;gap:18px}
 .top nav a{color:var(--muted);font-size:.92rem}
 h1,h2{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-top:56px}
@@ -62,7 +63,7 @@ footer a{color:var(--muted)}
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 4 L13 22 L23 4" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.6" fill="var(--copper)"/></svg>
       Verimun
     </a>
-    <nav aria-label="Site"><a href="/#partners">Contact</a></nav>
+    <nav aria-label="Site"><a href="/founder">Founder</a><a href="/#partners">Contact</a></nav>
   </header>
 
   <main>
@@ -73,19 +74,7 @@ footer a{color:var(--muted)}
     <p>Verimun LLC is a Pennsylvania company, founded and run by Lance Shaffer. He signs the NDA and the pilot terms and is responsible for delivery and support. Verimun is in a private pilot. The translating agent so far has been Claude; the checker judges only the Rust that comes out, so other agents can plug in, but none has been tested yet.</p>
 
     <h2>About the founder</h2>
-    <div class="founder">
-      <img src="/lance-shaffer.jpg" alt="Lance Shaffer" width="140" height="140">
-      <div>
-        <p>Lance Shaffer started Verimun and does the work himself, from State College, Pennsylvania. He's a full-stack engineer. Since June 2025 he has worked part-time at SkillyTal, where he built an AI evaluation pipeline that uses speech-to-text and large language models to produce structured candidate assessment reports. Before that, from 2023 to 2025, he freelanced as a game developer, building gameplay systems in Unreal Engine with C++, C# and Blueprints.</p>
-        <p><a href="https://www.linkedin.com/in/lance-shaffer-a772201bb/">Lance on LinkedIn</a></p>
-      </div>
-    </div>
-
-    <h2>The research behind it</h2>
-    <p>Verimun's checker grew out of Lance's paper, <i>Who Tests the Tester? Measuring Differential Testing of an LLM-Assisted C-to-Rust Translation</i>. It was accepted at <a href="https://conf.researchr.org/home/recode27#event-overview">ReCode 2027</a>, a workshop at ICSE 2027, the International Conference on Software Engineering, held in Dublin on April 27, 2027.</p>
-    <p>The paper asks a plain question: when a test runs the C and the Rust side by side and finds no differences, how much is that worth? Lance planted 2,725 small bugs in an AI-translated image decoder and measured how many the test caught. He also found runs where the test reported a near-perfect score while comparing nothing at all. That's why Verimun's checker tests itself. Its input seeds are drawn at run time, it reports which parts of the Rust it actually reached, and in the stb_image run it had to catch a bug planted in secret.</p>
-    <p>The paper's code and evidence are public: <a href="https://github.com/Rusty0124/who-tests-the-tester">github.com/Rusty0124/who-tests-the-tester</a>.</p>
-    <p class="note">The paper lists Lance as an unaffiliated, independent researcher. He wrote and submitted it in fall 2026, before Verimun was a company.</p>
+    <p>Lance Shaffer founded Verimun and does the work himself. Read <a href="/founder">about Lance and the research behind the checker</a>.</p>
 
     <h2>What we've worked on</h2>
     <ul>
@@ -102,7 +91,7 @@ footer a{color:var(--muted)}
 
   <footer>
     <span>Verimun: C to Rust, safe and tested</span>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/about">About Verimun</a><a href="/#partners">Contact us</a><a href="/#faq">Questions security teams ask</a><a href="/privacy">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/about">About Verimun</a><a href="/founder">The founder</a><a href="/#partners">Contact us</a><a href="/#faq">Questions security teams ask</a><a href="/privacy">Privacy</a></nav>
   </footer>
 </div>
 </body>
