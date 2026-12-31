@@ -362,8 +362,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <div class="hero">
     <div>
-      <h1>Check your Rust port against your C, with evidence your security team can rerun.</h1>
-      <p class="lede">Already ported a C library to Rust? We write a checker for your library that runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine. We can also translate the C for you: an AI agent does it in a sealed sandbox, and the same checker judges the result, because it never trusts the translator. A pilot is $4,900, fixed, and starts with a free fit check.</p>
+      <h1>Your C library in safe Rust, checked against the original, with evidence your security team can rerun.</h1>
+      <p class="lede">Two ways to work with us. Already ported your C library to Rust? We write a checker for your library that runs your Rust and your original C side by side. Still in C? An AI agent translates it in a sealed sandbox, and the same checker judges the result, because it never trusts the translator. Either way, you get everything needed to repeat the check on your own machine. A pilot is $4,900, fixed, and starts with a free fit check.</p>
       <div class="hero-cta">
         <a class="btn solid" href="#partners">Tell us about your library</a>
         <a class="btn ghost" href="#proof">See a check run</a>
@@ -372,8 +372,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     </div>
 
     <figure class="flow" style="margin:0">
-      <img src="flow.svg" width="520" height="250" alt="Diagram: your C goes to a sealed translator (any AI agent, no network except the relay for its model calls, no view of the tests), which writes safe Rust. A separate checker runs your C and the Rust on the same inputs and prints a RESULT line, which you reproduce on your own machine with verimun-check, our open-source checker." style="display:block;width:100%;height:auto">
-      <figcaption><b>Your C</b> → a <b>sealed translator</b> (any AI agent, no network except the relay for its model calls, no view of the tests) → <b>safe Rust</b> → the <b>checker</b> runs both on the same inputs → a <b>RESULT</b> line you reproduce on <b>your machine</b> with <span class="mono">verimun-check</span>, our open-source checker, on fresh random seeds.</figcaption>
+      <img src="flow.svg" width="520" height="250" alt="Diagram: your C, and the Rust to check: either your own port, or Rust written by our sealed translator (any AI agent, no network except the relay for its model calls, no view of the tests). A separate checker runs your C and the Rust on the same inputs and prints a RESULT line, which you reproduce on your own machine with verimun-check, our open-source checker." style="display:block;width:100%;height:auto">
+      <figcaption><b>Your C</b> → <b>your own Rust port</b>, or a <b>sealed translator</b> (any AI agent, no network except the relay for its model calls, no view of the tests) that writes <b>safe Rust</b> → the <b>checker</b> runs both on the same inputs → a <b>RESULT</b> line you reproduce on <b>your machine</b> with <span class="mono">verimun-check</span>, our open-source checker, on fresh random seeds.</figcaption>
     </figure>
   </div>
 
