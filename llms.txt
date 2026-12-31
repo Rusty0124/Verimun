@@ -3,7 +3,7 @@
 > Verimun translates C libraries into safe Rust and ships the evidence: a bundle your security team reruns on its own machine to compare the Rust against your original C.
 
 ## What it is
-- A pilot is a fixed scope, up to three functions of one C library, agreed on a scoping call. The first three pilots are free; later work is priced up front. You keep the Rust and the evidence either way. NDA before any code changes hands.
+- A pilot is a fixed scope: the functions we agree on, set on a free fit check. Price: $4,900, fixed, half before work starts and half on delivery, over 10 to 15 working days. You keep the Rust and the evidence either way. NDA before any code changes hands.
 - The translator is an AI agent working in a sealed sandbox with no view of the tests and no network except a host relay for its model calls (the agent never holds the API key). Any agent can plug in, because the checker judges only the Rust that comes out. So far the translator has been Claude; no other agent has been tested yet.
 - Good fits: self-contained C that turns bytes into data, such as parsers, decoders, codecs, file and protocol formats. Worked on so far: stb_image (an image decoder) and cJSON (a JSON library).
 

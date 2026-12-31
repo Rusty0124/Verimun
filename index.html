@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>C to Rust: safe Rust versions of your C libraries | Verimun</title>
-<meta name="description" content="Verimun translates C libraries into safe Rust and ships the evidence: a bundle your team reruns to compare the Rust against your original C.">
-<meta property="og:title" content="C to Rust: safe Rust versions of your C libraries | Verimun">
+<title>C to Rust, checked: test your Rust port against your C | Verimun</title>
+<meta name="description" content="Verimun checks Rust ports of C libraries against the original C and gives you the checker to rerun on your own machine. We can also translate the C into safe Rust, with the same evidence.">
+<meta property="og:title" content="C to Rust, checked: test your Rust port against your C | Verimun">
 <meta property="og:image" content="https://verimun.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F3F6F8">
-<meta property="og:description" content="Safe Rust versions of your C libraries, with evidence your security team can rerun.">
+<meta property="og:description" content="Check your Rust port against your C, with evidence your security team can rerun.">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -238,8 +238,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
    "@type": "Organization",
    "name": "Verimun"
   },
-  "serviceType": "C-to-Rust translation with rerunnable evidence",
-  "description": "A free pilot for the first three teams: we check your own Rust port against your C, or translate up to three functions of your C library into safe Rust (no unsafe code in the core, no dependencies), with evidence your security team reruns on its own machine. Larger work is fixed scope, priced up front. NDA before any code changes hands."
+  "serviceType": "Checking Rust ports against the original C, and C-to-Rust translation, with rerunnable evidence",
+  "description": "A fixed-price pilot, $4,900: we check your own Rust port against your C, or translate the functions we agree on into safe Rust (no unsafe code in the core, no dependencies), with evidence your security team reruns on its own machine. Half before work starts, half on delivery. NDA before any code changes hands."
  },
  {
   "@context": "https://schema.org",
@@ -298,7 +298,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "How long does a pilot take?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "We start with a scoping call, where we agree the functions in scope. For up to three functions, translation and evidence take a few days after that. A full library takes longer, and we'll give you an estimate and a price on the scoping call, not after."
+     "text": "We start with a free fit check: a call where we agree the library, the functions in scope and the length of the pilot. A pilot takes 10 to 15 working days, and you get the start and end dates on the fit check. The price is fixed at $4,900, half before work starts and half on delivery."
     }
    },
    {
@@ -306,7 +306,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "What do you need from us?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "The library's source (or the public version it's based on), a list of the functions that matter to you, a signed NDA, and one person for the scoping call. You don't need to write tests for us: the comparison runs against your own C."
+     "text": "The library's source (or the public version it's based on), a list of the functions that matter to you, a signed NDA, and one person for the fit check. You don't need to write tests for us: the comparison runs against your own C."
     }
    },
    {
@@ -354,7 +354,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <a href="#limits">What it doesn't claim</a>
       <a href="#pilot">Pilot</a>
       <a href="/founder" class="keep">Founder</a>
-      <a href="#partners" class="keep">Design partners</a>
+      <a href="#partners" class="keep">Start a pilot</a>
     </nav>
   </header>
 
@@ -362,8 +362,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 
   <div class="hero">
     <div>
-      <h1>Safe Rust versions of your C libraries, with evidence your security team can rerun.</h1>
-      <p class="lede">An AI agent translates the library in a sealed sandbox. It's built so any agent can plug in, because the checker never trusts the translator: it runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine. A pilot starts small: up to three functions, agreed on a scoping call.</p>
+      <h1>Check your Rust port against your C, with evidence your security team can rerun.</h1>
+      <p class="lede">Already ported a C library to Rust? We write a checker for your library that runs the Rust and your original C side by side, and you get everything needed to repeat that check on your own machine. We can also translate the C for you: an AI agent does it in a sealed sandbox, and the same checker judges the result, because it never trusts the translator. A pilot is $4,900, fixed, and starts with a free fit check.</p>
       <div class="hero-cta">
         <a class="btn solid" href="#partners">Tell us about your library</a>
         <a class="btn ghost" href="#proof">See a check run</a>
@@ -585,14 +585,15 @@ verimun-cjson/
       </div>
     </div>
     <ol class="steps">
-      <li><h3>Scoping call</h3><p>We look at the library together, name the functions in scope, and tell you plainly if it isn't a good fit yet.</p></li>
-      <li><h3>Translation</h3><p>The translator works in its sealed sandbox. Every attempt, pass or fail, is logged in the evidence.</p></li>
+      <li><h3>Fit check (free)</h3><p>We look at the library together, name the functions in scope, set the length of the pilot, and tell you plainly if it isn't a good fit yet.</p></li>
+      <li><h3>The work</h3><p>We write the checker for your library and run your port against your C. If we're translating, the translator works in its sealed sandbox, and every attempt, pass or fail, is logged in the evidence.</p></li>
       <li><h3>Your rerun</h3><p>You run verimun-check on your own machine, against your own copy of the C, with fresh random seeds or ones you choose. If it says FAIL, the bundle says FAIL.</p></li>
       <li><h3>Your call</h3><p>Keep the Rust and the evidence either way. Ship it, extend it, or tell us what to fix.</p></li>
     </ol>
     <div class="terms">
-      <span><b>Free</b> pilot for the first three teams</span>
-      <span>Later work <b>priced up front</b>, before we start</span>
+      <span><b>$4,900</b>, fixed price</span>
+      <span><b>Half</b> before work starts, half on delivery</span>
+      <span><b>10 to 15</b> working days, set on the fit check</span>
       <span>You <b>own</b> the Rust and the evidence</span>
       <span><b>Optional</b> maintenance and updates</span>
       <span><b>NDA</b> before any code changes hands</span>
@@ -632,11 +633,11 @@ verimun-cjson/
       </details>
       <details>
         <summary>How long does a pilot take?</summary>
-        <p>We start with a scoping call, where we agree the functions in scope. For up to three functions, translation and evidence take a few days after that. A full library takes longer, and we'll give you an estimate and a price on the scoping call, not after.</p>
+        <p>We start with a free fit check: a call where we agree the library, the functions in scope and the length of the pilot. A pilot takes 10 to 15 working days, and you get the start and end dates on the fit check. The price is fixed at $4,900, half before work starts and half on delivery.</p>
       </details>
       <details>
         <summary>What do you need from us?</summary>
-        <p>The library's source (or the public version it's based on), a list of the functions that matter to you, a signed NDA, and one person for the scoping call. You don't need to write tests for us: the comparison runs against your own C.</p>
+        <p>The library's source (or the public version it's based on), a list of the functions that matter to you, a signed NDA, and one person for the fit check. You don't need to write tests for us: the comparison runs against your own C.</p>
       </details>
       <details>
         <summary>Do you need our whole codebase?</summary>
@@ -656,12 +657,12 @@ verimun-cjson/
   <section id="partners">
     <div class="partner">
       <div>
-        <h2>We're looking for a few teams to work with first</h2>
-        <p>Verimun is in a private pilot. The first three teams get a free pilot: we check your own Rust port against your C with our checker, or we translate up to three functions of your C library (a parser, a codec or a protocol handler), and you keep the evidence. In return, we ask for a feedback call at the end, and to agree a price for any follow-on work before we start. Naming you as a reference would help us, but it's optional: we know many security teams can't be named.</p>
-        <p>Tell us a little about your library. What happens next: we reply within two business days to set up a scoping call, and we sign an NDA before you send any code. <a href="/privacy">How we handle what you send.</a></p>
+        <h2>Start with a pilot</h2>
+        <p>A pilot is fixed in scope and price: $4,900, half before work starts and half on delivery, over 10 to 15 working days. We check your own Rust port against your C with our checker, or we translate the functions we agree on (a parser, a codec or a protocol handler), and you keep everything we deliver. We ask for a feedback call at the end. Naming you as a reference would help us, but it's optional: we know many security teams can't be named.</p>
+        <p>Tell us a little about your library. What happens next: we reply within two business days to set up a free fit check, and we sign an NDA before you send any code. Or email <a href="mailto:contact@verimun.com">contact@verimun.com</a>. <a href="/privacy">How we handle what you send.</a></p>
       </div>
       <form class="contact" id="contact" action="https://formspree.io/f/xdaozled" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="Verimun design partner request">
+        <input type="hidden" name="_subject" value="Verimun pilot request">
         <div class="row2">
           <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
           <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
