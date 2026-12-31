@@ -68,25 +68,25 @@ footer a{color:var(--muted)}
 
   <main>
     <h1>About Verimun</h1>
-    <p>Verimun translates self-contained C libraries into safe Rust and ships the evidence: a bundle your security team reruns on its own machine to compare the Rust against your original C. The translator and the checker are kept apart on purpose. The checker never trusts the translator, and a failing check is reported as FAIL, never rounded up.</p>
+    <p>Verimun checks Rust ports of self-contained C libraries against the original C, or translates the C into safe Rust, and ships the evidence: a bundle your security team reruns on its own machine to compare the Rust against your original C. The translator and the checker are kept apart on purpose. The checker never trusts the translator, and a failing check is reported as FAIL, never rounded up.</p>
 
     <h2>Who builds it</h2>
-    <p>Verimun LLC is a Pennsylvania company, founded and run by Lance Shaffer. He signs the NDA and the pilot terms and is responsible for delivery and support. Verimun is in a private pilot. The translating agent so far has been Claude; the checker judges only the Rust that comes out, so other agents can plug in, but none has been tested yet.</p>
+    <p>Verimun LLC is a Pennsylvania company, founded and run by Lance Shaffer. He signs the NDA and the pilot terms and is responsible for delivery and support. Pilots are fixed-price, $4,900. The translating agent so far has been Claude; the checker judges only the Rust that comes out, so other agents can plug in, but none has been tested yet.</p>
 
     <h2>About the founder</h2>
     <p>Lance Shaffer founded Verimun and does the work himself. Read <a href="/founder">about Lance and the research behind the checker</a>.</p>
 
     <h2>What we've worked on</h2>
     <ul>
-      <li><b>cJSON</b>, a widely used JSON library: <a href="/#proof">see the same function in C and Rust, and a check run</a>.</li>
-      <li><b>stb_image</b>, an image decoder: PNG, JPEG and zlib decoding in safe Rust, checked against the original C.</li>
+      <li><b>cJSON</b>, a widely used JSON library: <a href="/#check">see the same function in C and Rust, and a check run</a>.</li>
+      <li><b>stb_image</b>, an image decoder: PNG, JPEG and zlib decoding in safe Rust, checked against the original C. Testing stb_image also turned up two bugs in the original C, which its maintainers have fixed (stb issues <a href="https://github.com/nothings/stb/issues/2012">#2012</a> and <a href="https://github.com/nothings/stb/issues/2013">#2013</a>).</li>
     </ul>
 
     <h2>What we won't claim</h2>
-    <p>Our evidence is testing on a very large number of generated inputs plus mutation testing, not a formal proof. Read <a href="/#limits">exactly what a PASS does and doesn't mean</a>.</p>
+    <p>Our evidence is testing on a very large number of generated inputs plus mutation testing, not formal verification. Read <a href="/#limits">exactly what a PASS does and doesn't mean</a>.</p>
 
     <h2>How to reach us</h2>
-    <p>Use the <a href="/#partners">design-partner form</a> on the home page. We reply within two business days, and we sign an NDA before any code changes hands. To see how an engagement runs, read <a href="/#pilot">how a pilot works</a>.</p>
+    <p>Use the <a href="/#partners">form</a> on the home page, or email <a href="mailto:contact@verimun.com">contact@verimun.com</a>. We reply within two business days, and we sign an NDA before any code changes hands. To see how an engagement runs, read <a href="/#pilot">how a pilot works</a>.</p>
   </main>
 
   <footer>

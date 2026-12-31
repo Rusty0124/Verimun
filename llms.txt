@@ -1,11 +1,11 @@
 # Verimun
 
-> Verimun translates C libraries into safe Rust and ships the evidence: a bundle your security team reruns on its own machine to compare the Rust against your original C.
+> Verimun checks Rust ports of C libraries against the original C, or translates the C into safe Rust, and ships the evidence: a bundle your security team reruns on its own machine to compare the Rust against your original C.
 
 ## What it is
-- A pilot is a fixed scope: the functions we agree on, set on a free fit check. Price: $4,900, fixed, half before work starts and half on delivery, over 10 to 15 working days. You keep the Rust and the evidence either way. NDA before any code changes hands.
+- A pilot is a fixed scope: the functions we agree on, set on a free fit check. Price: $4,900, fixed, half before work starts and half on delivery, over 10 to 15 working days. You keep everything we deliver either way. NDA before any code changes hands.
 - The translator is an AI agent working in a sealed sandbox with no view of the tests and no network except a host relay for its model calls (the agent never holds the API key). Any agent can plug in, because the checker judges only the Rust that comes out. So far the translator has been Claude; no other agent has been tested yet.
-- Good fits: self-contained C that turns bytes into data, such as parsers, decoders, codecs, file and protocol formats. Worked on so far: stb_image (an image decoder) and cJSON (a JSON library).
+- Good fits: self-contained C that turns bytes into data, such as parsers, decoders, codecs, file and protocol formats. Worked on so far: stb_image (an image decoder) and cJSON (a JSON library). Testing stb_image also turned up two bugs in the original C, which its maintainers have fixed (stb issues #2012 and #2013).
 
 ## What you receive (the bundle)
 - rust/: the translated core. Unsafe code is forbidden in the core and it has no outside dependencies. Unsafe code appears only in the thin C interface layer, each block with a stated reason.
@@ -20,7 +20,7 @@
 - Mutation testing (verify.sh's full mode, and verimun-check's mutants.sh): the Rust is broken on purpose in many small ways; the report says how often the tests caught a break and lists every miss. On all 422 cargo-mutants mutants of the public cJSON sample, verimun-check caught 359 of the 396 that compile by a behaviour difference (90.7%, short demo settings): https://github.com/Rusty0124/verimun-showcase/blob/main/mutants/results/RESULTS.md
 
 ## Limits (what a PASS does not mean)
-- It is testing, not a formal proof. Inputs the generators never produce are not covered.
+- It is testing, not formal verification. Inputs the generators never produce are not covered.
 - Where the C has undefined behavior, the tests do not check the Rust's answer. Those inputs are either never generated or not compared, and each is listed.
 
 ## Links

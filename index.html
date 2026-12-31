@@ -82,7 +82,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
   @keyframes enter{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
-/* proof: one real function, one real run */
+/* check: one real function, one real run */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .pair > *{min-width:0}
 .pane{background:var(--term);border-radius:4px;overflow:hidden}
@@ -274,7 +274,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "Which libraries are a good fit?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image, about 8,000 lines of C) and a JSON library (cJSON, about 3,200 lines). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call."
+     "text": "Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image, about 8,000 lines of C) and a JSON library (cJSON, about 3,200 lines). Testing stb_image also turned up two bugs in the original C, which its maintainers have fixed (stb issues #2012 and #2013). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call."
     }
    },
    {
@@ -282,7 +282,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "What happens when a check fails?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "You see it. A failing check is reported as FAIL with the input that shows the difference, never rounded up. We fix and rerun, or the function stays in C and the bundle marks it as not translated."
+     "text": "You see it. A failing check is reported as FAIL with the input that shows the difference, never rounded up. If we're checking your port, you get every difference we found, each with the input that shows it. If we translated it, we fix and rerun, or the function stays in C and the bundle marks it as not translated."
     }
    },
    {
@@ -314,7 +314,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     "name": "Do you need our whole codebase?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "No. Only the library being translated and its headers. The rest of your code never leaves your machines."
+     "text": "No. Only the library in scope and its headers, plus your Rust port if we're checking one. The rest of your code never leaves your machines."
     }
    },
    {
@@ -327,7 +327,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
    },
    {
     "@type": "Question",
-    "name": "Is this a formal proof?",
+    "name": "Is this formal verification?",
     "acceptedAnswer": {
      "@type": "Answer",
      "text": "No. It's testing on a very large number of generated inputs, plus mutation testing that measures how often the tests catch a broken port. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself."
@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
 </script>
 </head>
 <body>
-<a class="skip" href="#proof">Skip to content</a>
+<a class="skip" href="#check">Skip to content</a>
 
 <div class="wrap">
   <header class="top">
@@ -348,7 +348,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       Verimun
     </div>
     <nav aria-label="Sections">
-      <a href="#proof">See a check</a>
+      <a href="#check">See a check</a>
       <a href="#how">How it's checked</a>
       <a href="#bundle">What you receive</a>
       <a href="#limits">What it doesn't claim</a>
@@ -366,7 +366,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
       <p class="lede">Two ways to work with us. Already ported your C library to Rust? We write a checker for your library that runs your Rust and your original C side by side. Still in C? An AI agent translates it in a sealed sandbox, and the same checker judges the result, because it never trusts the translator. Either way, you get everything needed to repeat the check on your own machine. A pilot is $4,900, fixed, and starts with a free fit check.</p>
       <div class="hero-cta">
         <a class="btn solid" href="#partners">Tell us about your library</a>
-        <a class="btn ghost" href="#proof">See a check run</a>
+        <a class="btn ghost" href="#check">See a check run</a>
       </div>
       <p class="fact">Built for <b>any</b> translation agent, <b>#![forbid(unsafe_code)]</b> in the core, <b>zero</b> dependencies, and checked against your C on seeds drawn on <b>your</b> machine.</p>
     </div>
@@ -377,7 +377,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;display:flex;fle
     </figure>
   </div>
 
-  <section id="proof">
+  <section id="check">
     <div class="section-head">
       <div>
         <h2>The same function, before and after</h2>
@@ -559,7 +559,7 @@ verimun-cjson/
       <div>
         <h3>What it doesn't mean</h3>
         <ul>
-          <li>It is not a proof. Inputs our generators never produce are not covered.</li>
+          <li>It is not a guarantee for every input. Inputs our generators never produce are not covered.</li>
           <li>Where your C has undefined behavior, the tests don't check the Rust's answer. Those inputs are either never generated, or (one cJSON field) not compared, and each is listed. The rest of every case is still compared.</li>
           <li>The C interface layer (the shim), which has to use unsafe Rust, isn't built or run by verimun-check.</li>
           <li>So far the translator has been Claude. The checker judges only the output, so other models can plug in, but none has been tested yet.</li>
@@ -588,13 +588,13 @@ verimun-cjson/
       <li><h3>Fit check (free)</h3><p>We look at the library together, name the functions in scope, set the length of the pilot, and tell you plainly if it isn't a good fit yet.</p></li>
       <li><h3>The work</h3><p>We write the checker for your library and run your port against your C. If we're translating, the translator works in its sealed sandbox, and every attempt, pass or fail, is logged in the evidence.</p></li>
       <li><h3>Your rerun</h3><p>You run verimun-check on your own machine, against your own copy of the C, with fresh random seeds or ones you choose. If it says FAIL, the bundle says FAIL.</p></li>
-      <li><h3>Your call</h3><p>Keep the Rust and the evidence either way. Ship it, extend it, or tell us what to fix.</p></li>
+      <li><h3>Your call</h3><p>Keep everything we deliver either way. Ship it, extend it, or tell us what to fix.</p></li>
     </ol>
     <div class="terms">
       <span><b>$4,900</b>, fixed price</span>
       <span><b>Half</b> before work starts, half on delivery</span>
       <span><b>10 to 15</b> working days, set on the fit check</span>
-      <span>You <b>own</b> the Rust and the evidence</span>
+      <span>You <b>own</b> everything we deliver</span>
       <span><b>Optional</b> maintenance and updates</span>
       <span><b>NDA</b> before any code changes hands</span>
     </div>
@@ -621,11 +621,11 @@ verimun-cjson/
       </details>
       <details>
         <summary>Which libraries are a good fit?</summary>
-        <p>Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image, about 8,000 lines of C) and a JSON library (cJSON, about 3,200 lines). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call.</p>
+        <p>Self-contained C that turns bytes into data: parsers, decoders, codecs, file and protocol formats. So far we've worked on an image decoder (stb_image, about 8,000 lines of C) and a JSON library (cJSON, about 3,200 lines). Testing stb_image also turned up two bugs in the original C, which its maintainers have fixed (stb issues <a href="https://github.com/nothings/stb/issues/2012">#2012</a> and <a href="https://github.com/nothings/stb/issues/2013">#2013</a>). Code that leans heavily on the operating system, threads or inline assembly isn't a fit yet, and we'll say so on the first call.</p>
       </details>
       <details>
         <summary>What happens when a check fails?</summary>
-        <p>You see it. A failing check is reported as FAIL with the input that shows the difference, never rounded up. We fix and rerun, or the function stays in C and the bundle marks it as not translated.</p>
+        <p>You see it. A failing check is reported as FAIL with the input that shows the difference, never rounded up. If we're checking your port, you get every difference we found, each with the input that shows it. If we translated it, we fix and rerun, or the function stays in C and the bundle marks it as not translated.</p>
       </details>
       <details>
         <summary>Who maintains the Rust afterwards?</summary>
@@ -641,14 +641,14 @@ verimun-cjson/
       </details>
       <details>
         <summary>Do you need our whole codebase?</summary>
-        <p>No. Only the library being translated and its headers. The rest of your code never leaves your machines.</p>
+        <p>No. Only the library in scope and its headers, plus your Rust port if we're checking one. The rest of your code never leaves your machines.</p>
       </details>
       <details>
         <summary>What does our machine need to rerun the check?</summary>
         <p>A Linux x86-64 machine with Python 3, a C compiler, the Rust toolchain the bundle names and bubblewrap (bwrap), which runs the bundle's code in a sandbox. You don't need Docker, and you don't need to run any container we supply: the showcase on GitHub runs the whole check with just those tools. In our own measurement, the showcase's sample check peaked at about 10 GB of memory and 8 GB of temporary files, and took 36 minutes on 4 CPU threads (32 on 12), so a 16 GB machine is enough with temporary files on disk. The bundle builds offline and doesn't need our servers or an account.</p>
       </details>
       <details>
-        <summary>Is this a formal proof?</summary>
+        <summary>Is this formal verification?</summary>
         <p>No. It's testing on a very large number of generated inputs, plus mutation testing that measures how often the tests catch a broken port. The bundle states exactly what was compared and what wasn't, so your team can judge the coverage for itself.</p>
       </details>
     </div>
